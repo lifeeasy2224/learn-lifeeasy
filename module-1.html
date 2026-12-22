@@ -130,6 +130,14 @@ html{scroll-behavior:smooth}
 .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:6px 0 10px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--head);text-decoration:none;font-weight:600}
 .nav a.next{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.bsu{border:2px solid var(--aqua);border-radius:16px;padding:16px;margin:14px 0;background:var(--soft)}
+.bsu h3{font-size:19px;color:var(--head);margin:0 0 6px}
+.bsu input[type=email],.bsu input[type=text]{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.bsu .ck{font-size:15px}
+.bsu .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bsu .code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--teal);color:var(--ivory);border-radius:12px;padding:10px 12px 10px 16px;margin:12px 0;direction:ltr}
+.bsu .code b{font:700 24px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;color:var(--pearl)}
+.bsu .code .btn{background:var(--pearl);color:var(--teal)}
 </style>
 </head>
 <body>
@@ -253,8 +261,9 @@ html{scroll-behavior:smooth}
 <div class="kick">الخطوة 9 · 5 دقائق</div>
 <h2>طبّق على بذرة</h2>
 <p>بذرة منصة من Life Easy تساعدك على التحقق من فكرتك خطوة بخطوة، ولا تحتاج خطة عمل لتبدأ.</p>
+<div class="bsu" data-bsu></div>
 <ol class="steps">
-<li>افتح <a href="https://bethra.co" target="_blank" rel="noopener">bethra.co</a> وأنشئ حسابك.</li>
+<li>أنشئ حسابك على بذرة واشترك بالكود المجاني كما يظهر في المربع أعلاه.</li>
 <li>اختر «ازرع فكرتك» والصق بيان المشكلة الذي كتبته هنا، أو اختر فكرة من مكتبة الأفكار.</li>
 <li>اقرأ درجتك الأولى، ولاحظ ما يرفعها وما يخفضها.</li>
 </ol>
@@ -410,5 +419,60 @@ $('copy').addEventListener('click',()=>{
 drawQuad();drawMot();drawGuess();drawPS();drawRank();drawQuiz();sumUp();prog();
 }
 </script>
+<!--bsu-->
+<form name="bethra-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="consent"><input name="module"><input name="bot-field"></form>
+<script>(function(){
+var K='le-bethra-signup',CODE='FREE-LEARN',SIGN='https://bethra.co/signup',CHK='https://bethra.co/checkout?plan=pro&billing=annual';
+var MOD=(location.pathname.match(/module-(\d)/)||[])[1]||'';
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function saved(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function showCode(el,d){
+var first=d&&d.name?String(d.name).trim().split(/\s+/)[0]:'';
+el.innerHTML='<h3>كودك المجاني جاهز'+(first?'، '+esc(first):'')+'</h3>'+
+'<p>سنة كاملة من خطة «برو» في بذرة مجاناً لمتدرّبي هذه الدورة.</p>'+
+'<div class="code"><b>'+CODE+'</b><button type="button" class="btn" data-bsu-copy>انسخ الكود</button></div>'+
+'<ol class="steps"><li>أنشئ حسابك على <a href="'+SIGN+'" target="_blank" rel="noopener">بذرة</a>، أو سجّل الدخول إن كان لديك حساب.</li>'+
+'<li>افتح <a href="'+CHK+'" target="_blank" rel="noopener">صفحة الاشتراك</a>، واكتب الكود في خانة «رمز الخصم» ثم اضغط «طبّق».</li>'+
+'<li>يصبح المبلغ صفراً، فأكمل الاشتراك دون أي دفع.</li></ol>'+
+'<p class="fb" data-bsu-fb aria-live="polite"></p>';
+}
+function showForm(el){
+el.innerHTML='<h3>احصل على كودك المجاني لبذرة</h3>'+
+'<p>اكتب اسمك وبريدك، وسنعطيك كوداً يفتح لك خطة «برو» في بذرة مجاناً لمدة سنة.</p>'+
+'<form data-bsu-form novalidate>'+
+'<label class="f" for="bsu-n'+MOD+'">اسمك</label><input type="text" id="bsu-n'+MOD+'" name="name" autocomplete="name" required>'+
+'<label class="f" for="bsu-e'+MOD+'">بريدك الإلكتروني</label><input type="email" id="bsu-e'+MOD+'" name="email" autocomplete="email" dir="ltr" required>'+
+'<label class="ck"><input type="checkbox" name="consent" value="yes"><span>أوافق على أن تصلني أخبار Life Easy ودوراتها القادمة على بريدي.</span></label>'+
+'<p class="hp" aria-hidden="true"><label>لا تملأ هذا الحقل<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'+
+'<div class="row"><button type="submit" class="btn">أرسل وأظهر الكود</button></div>'+
+'<p class="fb" data-bsu-fb aria-live="polite"></p>'+
+'<p class="src">نستخدم بريدك لإرسال الكود وتفاصيل الدورة فقط، ولا نشاركه مع أحد.</p></form>';
+}
+function mount(el){if(el.dataset.on)return;el.dataset.on='1';var d=saved();if(d)showCode(el,d);else showForm(el);}
+function scan(){var a=document.querySelectorAll('[data-bsu]');for(var i=0;i<a.length;i++)mount(a[i]);}
+document.addEventListener('submit',function(e){
+var f=e.target;if(!f.matches||!f.matches('[data-bsu-form]'))return;e.preventDefault();
+var box=f.closest('[data-bsu]'),fb=f.querySelector('[data-bsu-fb]'),btn=f.querySelector('button[type=submit]');
+var name=f.name.value.trim(),email=f.email.value.trim();
+fb.className='fb';
+if(!name){fb.textContent='اكتب اسمك من فضلك.';fb.className='fb no';f.name.focus();return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fb.textContent='اكتب بريداً إلكترونياً صحيحاً.';fb.className='fb no';f.email.focus();return;}
+btn.disabled=true;fb.textContent='جارٍ الإرسال…';
+var body=new URLSearchParams({'form-name':'bethra-signup',name:name,email:email,consent:f.consent.checked?'yes':'no',module:MOD,'bot-field':f['bot-field'].value});
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(function(r){
+if(!r.ok)throw new Error(r.status);
+var d={name:name,email:email};try{localStorage.setItem(K,JSON.stringify(d))}catch(x){}
+var all=document.querySelectorAll('[data-bsu]');for(var i=0;i<all.length;i++)showCode(all[i],d);
+}).catch(function(){btn.disabled=false;fb.textContent='تعذّر الإرسال الآن. تأكد من الاتصال وحاول مرة أخرى.';fb.className='fb no';});
+});
+document.addEventListener('click',function(e){
+var b=e.target.closest&&e.target.closest('[data-bsu-copy]');if(!b)return;
+var fb=b.closest('[data-bsu]').querySelector('[data-bsu-fb]');
+function ok(){if(fb){fb.textContent='نُسخ الكود.';fb.className='fb ok';}}
+if(navigator.clipboard)navigator.clipboard.writeText(CODE).then(ok,function(){fb.textContent='انسخ الكود يدوياً: '+CODE;});else if(fb)fb.textContent='انسخ الكود يدوياً: '+CODE;
+});
+if(document.readyState!=='loading')scan();else document.addEventListener('DOMContentLoaded',scan);
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();</script>
 </body>
 </html>
