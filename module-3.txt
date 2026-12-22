@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أساسيات ريادة الأعمال · الوحدة 3</title>
+<meta name="claude:search" content="An Arabic self-paced interactive course module on entrepreneurship: value proposition and designing a first MVP experiment. Exercises, quizzes and progress saved on the device, in a deep teal and ivory design like an online workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#0F3E4A;--pearl:#E8DCC4;--ivory:#F5F3EE;--aqua:#5E9196;--night:#0B1A1E;
+--bg:light-dark(#F5F3EE,#0B1A1E);--ink:light-dark(#13252B,#EEF1EF);--mute:light-dark(#56666B,#A9BCBF);--card:light-dark(#FFFFFF,#12262C);
+--line:light-dark(#E4DDCF,#22393F);--soft:light-dark(#EFE8DA,#183037);--head:light-dark(#0F3E4A,#E8DCC4);--ok:light-dark(#2F6B4F,#8FD1B0);--no:light-dark(#A4402B,#F0A28F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0}
+p{margin:0 0 12px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--teal);color:var(--ivory);padding:22px 0 28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--pearl)}
+.brand img{width:44px;height:44px;border-radius:11px;flex:none}
+header h1{font-size:clamp(32px,8vw,48px);margin:22px 0 6px;color:var(--ivory)}
+.sub{color:var(--pearl);font-size:19px;margin:0 0 20px}
+.map{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.map li{background:rgba(245,243,238,.08);border:1px solid rgba(232,220,196,.2);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.35;color:var(--pearl)}
+.map li b{display:block;font-size:20px;color:var(--ivory)}
+.map li.on{background:var(--pearl);color:var(--teal);border-color:var(--pearl)}.map li.on b{color:var(--teal)}
+.bar{height:10px;border-radius:5px;background:rgba(245,243,238,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pearl);transition:width .4s}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--pearl);margin-top:8px}
+main{padding:22px 0 40px}
+.intro{background:var(--card);border-radius:16px;padding:18px;margin-bottom:18px}
+.intro h2{font-size:20px;color:var(--head);margin-bottom:8px}
+.intro p:last-child{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.toc a{text-decoration:none;color:var(--head);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.toc a.done{background:var(--soft)}.toc a.done::after{content:"✓";color:var(--ok)}
+section.step{background:var(--card);border-radius:18px;padding:20px 18px;margin-bottom:18px;scroll-margin-top:12px}
+.kick{font-size:14px;color:var(--aqua);font-weight:600;margin-bottom:4px}
+section.step h2{font-size:clamp(23px,5vw,28px);color:var(--head);margin-bottom:12px}
+.task{background:var(--soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.task b{color:var(--head)}
+.btn{min-height:44px;border:0;border-radius:12px;padding:0 18px;background:var(--teal);color:var(--ivory);font-weight:600;cursor:pointer}
+:root[data-theme=dark] .btn{background:var(--pearl);color:var(--teal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--pearl);color:var(--teal)}}
+.btn.ghost{background:transparent;color:var(--head);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.donebtn{margin-top:16px;width:100%}
+.donebtn.is{background:var(--soft);color:var(--ok)}
+.fb{font-size:15px;margin-top:10px;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip.sel{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.chip.used{opacity:.35}
+.grid2{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.ax{font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.ax.y{writing-mode:vertical-rl;transform:rotate(180deg);padding:0 2px}
+.cell{min-height:104px;border:2px dashed var(--line);border-radius:14px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center}
+.cell small{font-size:12px;color:var(--mute);line-height:1.35}
+.cell span{font-weight:600;font-size:18px;color:var(--head)}
+.cell.right{border-style:solid;border-color:var(--ok)}.cell.wrong{border-style:solid;border-color:var(--no)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label.f{display:block;font-weight:600;font-size:15px;color:var(--head);margin:12px 0 4px}
+label.f small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+textarea,input[type=text],select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.pr{list-style:none;padding:0;margin:0}
+.pr li{border-bottom:1px solid var(--line)}
+.pr li:last-child{border:0}
+.pr button{width:100%;text-align:start;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--head)}
+.pr button::after{content:"+";color:var(--aqua);font-size:20px;line-height:1}
+.pr button[aria-expanded=true]::after{content:"−"}
+.pr div{padding:0 0 12px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--teal);color:var(--ivory);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(38px,11vw,54px);line-height:1;color:var(--pearl);font-weight:700}
+.stat span{font-size:15px}
+.src{font-size:13px;color:var(--mute)}
+.reveal[hidden]{display:none}
+.big{font-size:clamp(22px,5vw,26px);font-weight:600;color:var(--head);text-align:center;margin:14px 0}
+.preview{background:var(--teal);color:var(--ivory);border-radius:14px;padding:16px;font-size:18px;line-height:1.75;margin-top:14px}
+.preview em{font-style:normal;color:var(--pearl);border-bottom:1px dashed var(--pearl)}
+.ex{border-inline-start:3px solid var(--pearl);padding-inline-start:12px;margin:10px 0;color:var(--mute);font-size:16px}
+.asm{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.asm .sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.asm .sel3 label{font-size:13px;color:var(--mute)}
+.rank{list-style:none;padding:0;margin:12px 0 0;counter-reset:r}
+.rank li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--head);display:grid;place-items:center;font-weight:600}
+.rank li.top::before{background:var(--teal);color:var(--ivory)}
+.rank small{display:block;color:var(--mute);font-size:13px}
+.q{margin:16px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-of-type{border:0}
+.q p{font-weight:600}
+.q button{display:block;width:100%;text-align:start;min-height:44px;margin:6px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.5}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.q button.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+.steps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 44px 12px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--ivory);display:grid;place-items:center;font-weight:600;font-size:15px}
+.summary{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;line-height:1.7;max-height:320px;overflow:auto}
+.mentor{background:var(--teal);color:var(--ivory);border-radius:18px;padding:20px 18px;margin-bottom:18px}
+.mentor h2{font-size:22px;color:var(--pearl);margin-bottom:8px}
+.mentor p{margin:0}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 0 34px}
+a{color:var(--head)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.map a{display:block;color:inherit;text-decoration:none}
+.map li a b{display:block}
+.chip.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.chip.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,transparent)}
+.srt{border-bottom:1px solid var(--line);padding:10px 0}.srt:last-child{border:0}.srt p{margin:0;font-weight:600}.srt .chips{margin:8px 0 0}
+.checks{margin:14px 0}.ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--teal)}
+.calc{background:var(--soft);border-radius:14px;padding:14px;margin-top:14px}
+.crow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.crow:last-of-type{border:0}
+.crow b{font-size:22px;color:var(--head);white-space:nowrap}
+.from{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}.from small,.preview small{display:block;font-size:13px;color:var(--aqua);font-weight:600}
+.preview small{color:var(--pearl)}
+.mute{color:var(--mute)}
+.logrow{border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:10px}
+.logrow summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--head);cursor:pointer}
+.sel2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:6px 0 10px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--head);text-decoration:none;font-weight:600}
+.nav a.next{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+</style>
+</head>
+<body><header><div class="wrap">
+<div class="brand"><a href="index.html"><img src="le-mark.png" alt="Life Easy · الصفحة الرئيسية للدورة"></a><span>Life Easy · دورة مجانية ذاتية التعلّم</span></div>
+<h1>أساسيات ريادة الأعمال</h1>
+<p class="sub">الوحدة 3 من 5: القيمة وأول تجربة · نحو 40 دقيقة</p>
+<ol class="map" aria-label="وحدات الدورة"><li class=""><a href="module-1.html"><b>1</b>من الفكرة إلى المشكلة</a></li><li class=""><a href="module-2.html"><b>2</b>تحدّث إلى عملائك</a></li><li class="on"><a href="module-3.html"><b>3</b>القيمة وأول تجربة</a></li><li class=""><a href="module-4.html"><b>4</b>نموذج العمل والأرقام</a></li><li class=""><a href="module-5.html"><b>5</b>خطة 90 يوماً والعرض</a></li></ol>
+<div class="bar" role="progressbar" aria-label="تقدّمك في الوحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+<div class="prog"><span id="progtxt">لم تبدأ بعد</span><span>يُحفظ تقدّمك على هذا الجهاز</span></div>
+</div></header>
+<main><div class="wrap">
+<div class="intro"><h2>كيف تعمل هذه الوحدة</h2><p>اقرأ الفكرة القصيرة في كل خطوة، ثم طبّقها على مشروعك. ما تكتبه يُحفظ على جهازك، وفي النهاية تنسخ ملخصك إلى بذرة.</p></div>
+<nav class="toc" id="toc" aria-label="خطوات الوحدة"></nav>
+<div id="steps"></div>
+<div class="mentor"><h2>جلسة الإرشاد الشهرية</h2><p>مرة في الشهر نلتقي مباشرة على Google Meet لمدة 55 دقيقة. أحضر عملك من الوحدات، وسنراجعه معاً ونجيب عن أسئلتكم. يُعلن عن الموعد لاحقاً. الجلسة إرشادية، والدورة لا تمنح شهادات.</p></div>
+<nav class="nav" aria-label="التنقل بين الوحدات"><a href="module-2.html">→ الوحدة 2</a><a href="index.html">صفحة الدورة</a><a class="next" href="module-4.html">الوحدة 4 ←</a></nav>
+</div></main>
+<footer>Life Easy · أساسيات ريادة الأعمال · دورة مجانية · التطبيق على بذرة</footer>
+<script type="application/json" id="cfg">{"n": 3, "title": "القيمة وأول تجربة", "steps": [{"t": "لوحة القيمة المقترحة", "k": "الخطوة 1 · 4 دقائق", "b": [{"t": "p", "h": "لوحة القيمة المقترحة أداة من جهتين. على اليمين <b>العميل<\/b>: المهام التي يحاول إنجازها، والآلام التي تزعجه، والمكاسب التي يتمناها. وعلى اليسار <b>عرضك<\/b>: ما تقدمه، وكيف يخفف آلامه، وكيف يصنع مكاسبه."}, {"t": "p", "h": "التوافق يحدث حين يعالج عرضك أهم الآلام والمكاسب التي سمعتها فعلاً في مقابلاتك، لا التي تخيّلتها."}, {"t": "src", "h": "المصدر: Alexander Osterwalder وآخرون، Value Proposition Design، 2014."}]}, {"t": "ملف العميل", "k": "الخطوة 2 · 6 دقائق", "b": [{"t": "task", "h": "<b>تمرين:<\/b> اكتب من مقابلاتك، لا من خيالك. سطر لكل بند."}, {"t": "fields", "items": [{"id": "c_jobs", "l": "مهام العميل", "h": "ماذا يحاول أن ينجز؟", "a": true, "ph": "أن يطعم أطفاله وجبة صحية في أيام الدوام"}, {"id": "c_pains", "l": "الآلام", "h": "ما الذي يزعجه أو يخيفه أو يكلّفه؟", "a": true, "ph": "ضيق الوقت، الشعور بالذنب، تكلفة الطلبات"}, {"id": "c_gains", "l": "المكاسب", "h": "ما الذي يسعده أو يتمناه؟", "a": true, "ph": "وجبة بيتية جاهزة في الموعد وبسعر معقول"}], "cols": true, "sl": "ملف العميل"}]}, {"t": "خريطة القيمة", "k": "الخطوة 3 · 6 دقائق", "b": [{"t": "fields", "items": [{"id": "v_prod", "l": "ما تقدّمه", "h": "منتج أو خدمة", "a": true}, {"id": "v_relief", "l": "مخففات الألم", "h": "كيف يخفف كل ألم ذكرته؟", "a": true}, {"id": "v_create", "l": "صانعات المكاسب", "h": "كيف يصنع المكاسب التي يتمناها؟", "a": true}], "cols": true, "sl": "خريطة القيمة"}, {"t": "checks", "items": ["كل مخفف ألم يقابل ألماً سمعته في المقابلات", "ركّزت على أهم ألمين أو ثلاثة، لا على كل شيء", "عرضي مختلف بوضوح عن البديل الذي يستخدمه العميل اليوم"]}]}, {"t": "جملة القيمة", "k": "الخطوة 4 · 4 دقائق", "h": "اكتب قيمتك في جملة", "b": [{"t": "fields", "items": [{"id": "vp_who", "l": "لمن؟"}, {"id": "vp_job", "l": "ليفعل ماذا؟"}, {"id": "vp_how", "l": "عبر ماذا؟"}, {"id": "vp_alt", "l": "على عكس أي بديل؟"}], "cols": false, "sl": null}, {"t": "preview", "tpl": "نساعد {vp_who} على {vp_job} عبر {vp_how}، على عكس {vp_alt}.", "sl": "جملة القيمة"}, {"t": "ex", "h": "مثال توضيحي: «نساعد الأمهات العاملات في عمّان على تقديم غداء بيتي لأطفالهن في أيام الدوام عبر اشتراك أسبوعي مع طاهيات من الحي، على عكس الوجبات السريعة.»"}]}, {"t": "ما هو الـ MVP؟", "k": "الخطوة 5 · 4 دقائق", "h": "أصغر تجربة تعلّمك الأكثر", "b": [{"t": "p", "h": "الـ MVP ليس نسخة رخيصة من منتجك. هو <b>أصغر تجربة<\/b> تختبر أخطر افتراض لديك بأقل وقت ومال. هدفه التعلّم، لا الإطلاق."}, {"t": "acc", "items": [["صفحة هبوط", "صفحة تشرح العرض وفيها زر «سجّل اهتمامك» أو «احجز». تقيس هل يهتم الناس بما يكفي ليتركوا بياناتهم."], ["التجربة اليدوية (Concierge)", "تقدّم الخدمة بنفسك يدوياً لعدد قليل من العملاء. تتعلّم ما يريدونه بالضبط قبل أي تقنية."], ["الساحر خلف الستار (Wizard of Oz)", "يبدو المنتج آلياً للعميل، لكنك تنفّذه يدوياً من الخلف."], ["الطلب المسبق", "تعرض المنتج للبيع قبل أن يكتمل. الدفع المقدم أقوى دليل."], ["النموذج الأولي", "رسم أو عرض تفاعلي بسيط يجربه العميل لترى إن كان يفهم ويستخدم الحل."]]}, {"t": "src", "h": "المصدر: Eric Ries، The Lean Startup، 2011."}]}, {"t": "اختر التجربة المناسبة", "k": "الخطوة 6 · 4 دقائق", "b": [{"t": "task", "h": "<b>تمرين:<\/b> ما أنسب تجربة لكل موقف؟"}, {"t": "sort", "cats": ["صفحة هبوط", "تجربة يدوية", "طلب مسبق"], "items": [["تريد أن تعرف هل يكفي الاهتمام بفكرتك لتبدأ، ولا وقت لديك للتنفيذ.", 0, "الصفحة تقيس الاهتمام بأقل جهد."], ["تريد أن تفهم بالضبط ما يحتاجه أول 5 عملاء قبل أن تبني أي شيء.", 1, "حين تخدمهم بيدك ترى التفاصيل كلها."], ["مقتنع أن الحاجة موجودة، وتريد التأكد أنهم سيدفعون فعلاً.", 2, "لا شيء يثبت الاستعداد للدفع مثل الدفع."]]}]}, {"t": "بطاقة التجربة", "k": "الخطوة 7 · 6 دقائق", "h": "صمّم تجربتك الأولى", "b": [{"t": "from", "mod": 1, "special": "asm1", "lab": "أخطر افتراض من الوحدة 1", "empty": "لم تسجّل افتراضاتك في الوحدة 1 بعد. اكتب افتراضك أدناه.", "fill": "t_bel"}, {"t": "fields", "items": [{"id": "t_bel", "l": "نعتقد أن…", "h": "الافتراض الذي تختبره"}, {"id": "t_do", "l": "للتحقق سنقوم بـ…", "h": "التجربة"}, {"id": "t_meas", "l": "وسنقيس…", "h": "رقم واحد واضح"}, {"id": "t_win", "l": "ونعتبر أننا محقون إذا…", "h": "حدّد الرقم قبل أن تبدأ"}, {"id": "t_days", "l": "مدة التجربة", "ph": "مثلاً: 10 أيام"}], "cols": false, "sl": null}, {"t": "preview", "tpl": "نعتقد أن {t_bel}. للتحقق سنقوم بـ{t_do}، وسنقيس {t_meas}. نكون محقين إذا {t_win}، خلال {t_days}.", "sl": "بطاقة التجربة"}, {"t": "src", "h": "الطريقة مأخوذة من «بطاقة الاختبار» في: David J. Bland وAlexander Osterwalder، Testing Business Ideas، 2019."}]}, {"t": "اختبار سريع", "k": "الخطوة 8 · 3 دقائق", "h": "اختبر فهمك", "b": [{"t": "quiz", "qs": [["ما الهدف الأساسي من الـ MVP؟", ["إطلاق منتج كامل بسرعة", "التعلّم واختبار أخطر افتراض بأقل تكلفة", "إبهار المستثمرين"], 1, "الـ MVP أداة تعلّم قبل أن يكون منتجاً."], ["متى تحدد رقم النجاح في تجربتك؟", ["بعد أن تنتهي وترى النتائج", "قبل أن تبدأ", "لا حاجة لرقم"], 1, "إن حددته بعدها ستميل لتفسير أي نتيجة كنجاح."], ["أين تجد الآلام الحقيقية للعميل؟", ["في مقابلاتك وما قاله العملاء", "في تخيّلك لما قد يحتاجونه", "في منتجات المنافسين فقط"], 0, "لوحة القيمة تُملأ من الأدلة، لا من الافتراضات."]]}]}, {"t": "طبّق على بذرة", "k": "الخطوة 9 · 5 دقائق", "b": [{"t": "bethra", "items": ["افتح <a href=\"https://bethra.co\" target=\"_blank\" rel=\"noopener\">bethra.co<\/a> وادخل إلى فكرتك.", "أضف جملة القيمة وبطاقة التجربة في «متتبّع التحقق».", "اسأل «المدرّب الذكي» في بذرة عن طرق أرخص لتجربتك."]}]}, {"t": "قبل الوحدة 4", "k": "قبل الوحدة 4 · أسبوع إلى أسبوعين", "h": "مهمتك", "b": [{"t": "list", "items": ["<b>نفّذ تجربتك<\/b> كما صمّمتها، دون تغيير رقم النجاح.", "<b>سجّل النتيجة<\/b> وما تعلّمته، حتى لو فشلت التجربة.", "<b>قرّر:<\/b> أستمر، أم أعدّل، أم أغيّر الاتجاه؟"]}]}]}</script>
+<script>{
+const C=JSON.parse(document.getElementById('cfg').textContent);
+const KEY='le-course-m'+C.n;
+let st={done:{},f:{},sort:{},quiz:{},chk:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=id=>String(st.f[id]??'').trim();
+const N=id=>{const x=parseFloat(String(st.f[id]??'').replace(/,/g,''));return isFinite(x)&&x>=0?x:null};
+const fmt=x=>Math.round(x).toLocaleString('en-US');
+const other=n=>{try{return JSON.parse(localStorage.getItem('le-course-m'+n)||'null')||{}}catch(e){return {}}};
+
+const R={
+p:b=>`<p>${b.h}</p>`,
+task:b=>`<div class="task">${b.h}</div>`,
+ex:b=>`<p class="ex">${b.h}</p>`,
+src:b=>`<p class="src">${b.h}</p>`,
+big:b=>`<p class="big">${b.h}</p>`,
+list:b=>`<ol class="steps">${b.items.map(x=>`<li>${x}</li>`).join('')}</ol>`,
+acc:(b,k)=>`<ul class="pr">${b.items.map(([h,t],i)=>`<li><button type="button" aria-expanded="false" aria-controls="${k}-${i}">${h}</button><div id="${k}-${i}" hidden>${t}</div></li>`).join('')}</ul>`,
+fields:b=>`<div class="${b.cols?'cols':''}">${b.items.map(x=>`<div><label class="f" for="${x.id}">${x.l}${x.h?`<small>${x.h}</small>`:''}</label>${x.a?`<textarea id="${x.id}" data-save placeholder="${x.ph||''}"></textarea>`:x.opts?`<select id="${x.id}" data-save><option value="">اختر</option>${x.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input ${x.num?'type="number" inputmode="decimal" min="0" step="any"':'type="text"'} id="${x.id}" data-save placeholder="${x.ph||''}">`}</div>`).join('')}</div>`,
+preview:(b,k)=>`<div class="preview" id="${k}" data-dyn></div>`,
+stats:b=>`<div class="stats">${b.items.map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('')}</div>`,
+checks:(b,k)=>`<div class="checks">${b.items.map((t,i)=>`<label class="ck"><input type="checkbox" data-ck="${k}-${i}"><span>${t}</span></label>`).join('')}</div>`,
+sort:(b,k)=>b.items.map(([t],i)=>`<div class="srt" data-b="${k}" data-i="${i}"><p>${t}</p><div class="chips">${b.cats.map((c,j)=>`<button type="button" class="chip" data-c="${j}">${c}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join(''),
+quiz:(b,k)=>`<div data-quiz="${k}">${b.qs.map(([q,o],i)=>`<div class="q"><p>${i+1}. ${q}</p>${o.map((t,j)=>`<button type="button" data-q="${i}" data-o="${j}">${t}</button>`).join('')}<div class="fb"></div></div>`).join('')}<p class="fb ok" data-score></p></div>`,
+calc:(b,k)=>`<div class="calc" id="${k}" data-dyn></div>`,
+from:(b,k)=>`<div class="from" id="${k}" data-dyn></div>`,
+count:(b,k)=>`<p class="fb ok" id="${k}" data-dyn></p>`,
+log:(b,k)=>`${[...Array(b.n)].map((_,r)=>`<details class="logrow" ${r?'':'open'}><summary>المقابلة ${r+1}</summary>
+<label class="f" for="${k}-${r}-w">من هو؟<small>اسم أو وصف قصير</small></label><input type="text" id="${k}-${r}-w" data-save>
+<div class="sel2"><div><label class="f" for="${k}-${r}-h">هل لديه المشكلة؟</label><select id="${k}-${r}-h" data-save><option value="">اختر</option><option>نعم</option><option>جزئياً</option><option>لا</option></select></div>
+<div><label class="f" for="${k}-${r}-p">هل ينفق عليها اليوم؟</label><select id="${k}-${r}-p" data-save><option value="">اختر</option><option>نعم، مالاً</option><option>وقتاً وجهداً فقط</option><option>لا</option></select></div></div>
+<label class="f" for="${k}-${r}-n">كيف يحلّها الآن؟</label><input type="text" id="${k}-${r}-n" data-save>
+<label class="f" for="${k}-${r}-q">جملة قالها بلسانه</label><input type="text" id="${k}-${r}-q" data-save></details>`).join('')}<div class="preview" id="${k}" data-dyn></div>`,
+bethra:b=>`<ol class="steps">${b.items.map(x=>`<li>${x}</li>`).join('')}</ol><label class="f" for="sum">ملخص عملك في هذه الوحدة</label><div class="summary" id="sum" tabindex="0"></div><div class="row"><button type="button" class="btn" id="copy">انسخ الملخص</button><span class="fb" id="cfb" aria-live="polite"></span></div>`
+};
+
+// build
+const blocks={};
+$('steps').innerHTML=C.steps.map((s,si)=>`<section class="step" id="s${si+1}" data-t="${s.t}"><div class="kick">${s.k}</div><h2>${s.h||s.t}</h2>${s.b.map((b,bi)=>{const k=`b${si}_${bi}`;blocks[k]=b;return R[b.t](b,k)}).join('')}<button type="button" class="btn donebtn" data-done="s${si+1}">أكملت هذه الخطوة</button></section>`).join('');
+const steps=[...document.querySelectorAll('section.step')];
+
+// dynamic
+function tpl(t,get,html){return t.replace(/\{(\w+)\}/g,(m,id)=>{const v=get(id);return v?(html?`<em>${esc(v)}</em>`:v):(html?'…':'')})}
+const calcs={
+market(){const c=N('m_cust'),s=N('m_spend'),a=N('m_sam'),o=N('m_som');if(c===null||s===null)return {h:'أدخل عدد العملاء وإنفاق العميل لترى الحساب.',t:''};
+ const T=c*s,S=a===null?null:T*a/100,O=S===null||o===null?null:S*o/100;
+ const rows=[['السوق الكلي TAM',T],['السوق المتاح لك SAM',S],['حصتك الواقعية SOM',O]].filter(r=>r[1]!==null);
+ return {h:rows.map(([l,x])=>`<div class="crow"><span>${l}</span><b>$${fmt(x)}</b></div>`).join('')+'<p class="src">أرقام سنوية بالدولار، مبنية على تقديراتك أنت. اكتب بجانب كل رقم مصدره.</p>',t:rows.map(([l,x])=>`${l}: $${fmt(x)} سنوياً`).join('\n')}},
+unit(){const p=N('u_price'),v=N('u_vc'),n=N('u_buys'),c=N('u_cac');if(p===null||v===null)return {h:'أدخل السعر والتكلفة المتغيرة لترى الحساب.',t:''};
+ const m=p-v,mp=p?m/p*100:0,L=n===null?null:m*n,r=L!==null&&c?L/c:null;
+ let fb='';if(m<=0)fb='<p class="fb no">كل عملية بيع تخسر مالاً. راجع السعر أو التكلفة قبل أي شيء آخر.</p>';
+ else if(r!==null)fb=r>=3?'<p class="fb ok">ممتاز: قيمة العميل ثلاثة أضعاف تكلفة جلبه أو أكثر.</p>':r>=1?'<p class="fb">مقبول بحذر: تربح من العميل، لكن الهامش ضيق. ابحث عن قنوات أرخص أو مشتريات متكررة.</p>':'<p class="fb no">تكلفة جلب العميل أعلى من قيمته. هذا النموذج يخسر كلما كبر.</p>';
+ const rows=[['هامش الربح في كل بيع',`$${m.toFixed(2)} (${Math.round(mp)}%)`]];if(L!==null)rows.push(['قيمة العميل طوال تعامله معك',`$${fmt(L)}`]);if(r!==null)rows.push(['قيمة العميل ÷ تكلفة جلبه',`${r.toFixed(1)}×`]);
+ return {h:rows.map(([l,x])=>`<div class="crow"><span>${l}</span><b>${x}</b></div>`).join('')+fb,t:rows.map(r=>r.join(': ')).join('\n')}},
+breakeven(){const f=N('b_fixed'),p=N('u_price'),v=N('u_vc');if(f===null||p===null||v===null)return {h:'أكمل حاسبة الوحدة أعلاه، ثم أدخل تكاليفك الثابتة الشهرية.',t:''};
+ const m=p-v;if(m<=0)return {h:'<p class="fb no">لا توجد نقطة تعادل ما دام البيع الواحد لا يربح.</p>',t:''};
+ const q=Math.ceil(f/m),d=Math.ceil(q/26);return {h:`<div class="crow"><span>مبيعات شهرية تحتاجها لتغطي تكاليفك</span><b>${fmt(q)}</b></div><div class="crow"><span>أي قرابة يومياً (26 يوم عمل)</span><b>${fmt(d)}</b></div><p class="src">بعد هذا الرقم يبدأ الربح. هل يبدو ممكناً بقنواتك الحالية؟</p>`,t:`نقطة التعادل: ${fmt(q)} عملية بيع شهرياً`}}
+};
+function logSum(k,b){let n=0,h=0,p=0;for(let r=0;r<b.n;r++){if(!V(`${k}-${r}-w`))continue;n++;if(V(`${k}-${r}-h`)==='نعم')h++;if(V(`${k}-${r}-p`)==='نعم، مالاً')p++}
+ if(!n)return {h:'سجّل مقابلاتك هنا لترى الإشارة.',t:''};
+ const sig=h/n>=.6&&p>=1?'إشارة قوية: أغلب من قابلتهم يعيشون المشكلة، وبعضهم يدفع لحلها اليوم.':h/n>=.4?'إشارة متوسطة: المشكلة موجودة لكن ليست ملحّة للجميع. ضيّق شريحة العملاء.':'إشارة ضعيفة: راجع من تسأل، أو أعد صياغة المشكلة.';
+ const t=`قابلت ${n}، لدى ${h} منهم المشكلة، و${p} ينفقون عليها مالاً اليوم.`;return {h:`<b>${t}</b><br>${sig}`,t:t+' '+sig}}
+function fromTxt(b){const o=other(b.mod);if(b.special==='asm1'){const a=(o.asm||[]).map(x=>({...x,s:(3-(x.im??0))*(3-(x.ev??0))})).filter(x=>(x.t||'').trim()).sort((x,y)=>y.s-x.s)[0];return a?a.t:''}
+ const g=id=>String((o.f||{})[id]??'').trim();return g(b.need)?tpl(b.tpl,g,false):''}
+function dyn(){
+ for(const [k,b] of Object.entries(blocks)){
+  const el=$(k);if(!el)continue;
+  if(b.t==='preview')el.innerHTML=(b.lab?`<small>${b.lab}</small>`:'')+tpl(b.tpl,V,true);
+  if(b.t==='calc')el.innerHTML=calcs[b.kind]().h;
+  if(b.t==='log')el.innerHTML=logSum(k,b).h;
+  if(b.t==='from'){const t=fromTxt(b);el.innerHTML=`<small>${b.lab}</small>${t?esc(t):`<span class="mute">${b.empty}</span>`}`;if(b.fill&&t&&!st.f[b.fill]){st.f[b.fill]=t;const f=$(b.fill);if(f)f.value=t;save()}}
+  if(b.t==='count'){const w=b.ids.map(V).join(' ').split(/\s+/).filter(Boolean).length;el.textContent=w?`عدد الكلمات: ${w} · مدة الإلقاء التقريبية: ${Math.round(w/2)} ثانية`:''}
+ }
+ const sm=$('sum');if(sm){const t=sumText();sm.textContent=t.includes('\n')?t:'سيظهر هنا ملخص ما كتبته في الخطوات السابقة.'}
+}
+function sumText(){
+ const L=[`أساسيات ريادة الأعمال · الوحدة ${C.n}: ${C.title}`];
+ for(const [k,b] of Object.entries(blocks)){
+  if(b.t==='fields'){const it=b.items.filter(x=>V(x.id));if(it.length)L.push((b.sl?b.sl+':\n':'')+it.map(x=>`- ${x.l.replace(/<[^>]+>/g,'')}: ${V(x.id)}`).join('\n'))}
+  if(b.t==='preview'&&b.sl&&b.tpl.match(/\{(\w+)\}/g).some(m=>V(m.slice(1,-1))))L.push(`${b.sl}: ${tpl(b.tpl,V,false)}`);
+  if(b.t==='calc'){const t=calcs[b.kind]().t;if(t)L.push(t)}
+  if(b.t==='log'){const t=logSum(k,b).t;if(t)L.push('المقابلات: '+t)}
+ }
+ return L.join('\n\n');
+}
+
+// progress
+function prog(){
+ const n=steps.filter(s=>st.done[s.id]).length,pct=Math.round(n/steps.length*100);
+ $('barfill').style.width=pct+'%';document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',pct);
+ $('progtxt').textContent=n?`أكملت ${n} من ${steps.length} خطوات`:'لم تبدأ بعد';
+ $('toc').innerHTML=steps.map((s,i)=>`<a href="#${s.id}" class="${st.done[s.id]?'done':''}">${i+1}. ${esc(s.dataset.t)}</a>`).join('');
+ document.querySelectorAll('[data-done]').forEach(b=>{const d=st.done[b.dataset.done];b.classList.toggle('is',!!d);b.textContent=d?'تمّت ✓':'أكملت هذه الخطوة'});
+}
+function drawSort(){document.querySelectorAll('.srt').forEach(el=>{const b=blocks[el.dataset.b],i=+el.dataset.i,a=(st.sort[el.dataset.b]||{})[i],[t,ok,why]=b.items[i];
+ el.querySelectorAll('[data-c]').forEach(x=>{const j=+x.dataset.c;x.className='chip'+(a===undefined?'':j===ok?' right':j===a?' wrong':'')});
+ const fb=el.querySelector('.fb');fb.className='fb '+(a===ok?'ok':'no');fb.textContent=a===undefined?'':(a===ok?'صحيح. ':'الأدق: '+b.cats[ok]+'. ')+why})}
+function drawQuiz(){document.querySelectorAll('[data-quiz]').forEach(el=>{const k=el.dataset.quiz,b=blocks[k],ans=st.quiz[k]||{};
+ el.querySelectorAll('.q').forEach((q,i)=>{const a=ans[i],[,,c,why]=b.qs[i];q.querySelectorAll('[data-o]').forEach(x=>{const j=+x.dataset.o;x.className=a===undefined?'':j===c?'right':j===a?'wrong':''});
+  const fb=q.querySelector('.fb');fb.className='fb '+(a===c?'ok':'no');fb.textContent=a===undefined?'':(a===c?'صحيح. ':'ليس تماماً. ')+why});
+ const n=Object.keys(ans).length,c=b.qs.filter((q,i)=>ans[i]===q[2]).length;el.querySelector('[data-score]').textContent=n===b.qs.length?`نتيجتك: ${c} من ${b.qs.length}.`:''})}
+
+// events
+const main=document.querySelector('main');
+main.addEventListener('input',e=>{const el=e.target;if(el.matches('[data-save]')){st.f[el.id]=el.value;save();dyn()}if(el.matches('[data-ck]')){st.chk[el.dataset.ck]=el.checked;save()}});
+main.addEventListener('change',e=>{const el=e.target;if(el.matches('select[data-save]')){st.f[el.id]=el.value;save();dyn()}});
+main.addEventListener('click',e=>{const t=e.target;
+ const d=t.closest('[data-done]');if(d){const id=d.dataset.done;st.done[id]=!st.done[id];save();prog();if(st.done[id]){const nx=$(id).nextElementSibling;if(nx&&nx.matches('section.step')&&nx.scrollIntoView)nx.scrollIntoView({block:'start'})}return}
+ const ac=t.closest('.pr button');if(ac){const o=ac.getAttribute('aria-expanded')==='true';ac.setAttribute('aria-expanded',!o);$(ac.getAttribute('aria-controls')).hidden=o;return}
+ const c=t.closest('.srt [data-c]');if(c){const s=c.closest('.srt');(st.sort[s.dataset.b]=st.sort[s.dataset.b]||{})[s.dataset.i]=+c.dataset.c;save();drawSort();return}
+ const q=t.closest('[data-quiz] [data-o]');if(q){const k=q.closest('[data-quiz]').dataset.quiz;(st.quiz[k]=st.quiz[k]||{})[q.dataset.q]=+q.dataset.o;save();drawQuiz();return}
+ if(t.id==='copy'){const fb=$('cfb');navigator.clipboard.writeText(sumText()).then(()=>{fb.className='fb ok';fb.textContent='نُسخ الملخص.'}).catch(()=>{const r=document.createRange();r.selectNodeContents($('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);fb.className='fb';fb.textContent='حدّدت النص لك، انسخه يدوياً.'})}
+});
+document.querySelectorAll('[data-save]').forEach(el=>{el.value=st.f[el.id]??''});
+document.querySelectorAll('[data-ck]').forEach(el=>{el.checked=!!st.chk[el.dataset.ck]});
+drawSort();drawQuiz();dyn();prog();
+}
+</script>
+</body>
+</html>

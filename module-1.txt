@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أساسيات ريادة الأعمال · الوحدة 1</title>
+<meta name="claude:search" content="An Arabic self-paced interactive course module on entrepreneurship basics: from idea to problem. The learner sorts roles on a 2x2 grid, writes what resources they already have, turns an idea into a customer problem statement, ranks risky assumptions and takes a short quiz, with progress saved on the device. Deep teal and ivory design with a course map, like an interactive e-learning lesson or online workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#0F3E4A;--pearl:#E8DCC4;--ivory:#F5F3EE;--aqua:#5E9196;--night:#0B1A1E;
+--bg:light-dark(#F5F3EE,#0B1A1E);--ink:light-dark(#13252B,#EEF1EF);--mute:light-dark(#56666B,#A9BCBF);--card:light-dark(#FFFFFF,#12262C);
+--line:light-dark(#E4DDCF,#22393F);--soft:light-dark(#EFE8DA,#183037);--head:light-dark(#0F3E4A,#E8DCC4);--ok:light-dark(#2F6B4F,#8FD1B0);--no:light-dark(#A4402B,#F0A28F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0}
+p{margin:0 0 12px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--teal);color:var(--ivory);padding:22px 0 28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--pearl)}
+.brand img{width:44px;height:44px;border-radius:11px;flex:none}
+header h1{font-size:clamp(32px,8vw,48px);margin:22px 0 6px;color:var(--ivory)}
+.sub{color:var(--pearl);font-size:19px;margin:0 0 20px}
+.map{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.map li{background:rgba(245,243,238,.08);border:1px solid rgba(232,220,196,.2);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.35;color:var(--pearl)}
+.map li b{display:block;font-size:20px;color:var(--ivory)}
+.map li.on{background:var(--pearl);color:var(--teal);border-color:var(--pearl)}.map li.on b{color:var(--teal)}
+.bar{height:10px;border-radius:5px;background:rgba(245,243,238,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pearl);transition:width .4s}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--pearl);margin-top:8px}
+main{padding:22px 0 40px}
+.intro{background:var(--card);border-radius:16px;padding:18px;margin-bottom:18px}
+.intro h2{font-size:20px;color:var(--head);margin-bottom:8px}
+.intro p:last-child{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.toc a{text-decoration:none;color:var(--head);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.toc a.done{background:var(--soft)}.toc a.done::after{content:"✓";color:var(--ok)}
+section.step{background:var(--card);border-radius:18px;padding:20px 18px;margin-bottom:18px;scroll-margin-top:12px}
+.kick{font-size:14px;color:var(--aqua);font-weight:600;margin-bottom:4px}
+section.step h2{font-size:clamp(23px,5vw,28px);color:var(--head);margin-bottom:12px}
+.task{background:var(--soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.task b{color:var(--head)}
+.btn{min-height:44px;border:0;border-radius:12px;padding:0 18px;background:var(--teal);color:var(--ivory);font-weight:600;cursor:pointer}
+:root[data-theme=dark] .btn{background:var(--pearl);color:var(--teal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--pearl);color:var(--teal)}}
+.btn.ghost{background:transparent;color:var(--head);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.donebtn{margin-top:16px;width:100%}
+.donebtn.is{background:var(--soft);color:var(--ok)}
+.fb{font-size:15px;margin-top:10px;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip.sel{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.chip.used{opacity:.35}
+.grid2{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.ax{font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.ax.y{writing-mode:vertical-rl;transform:rotate(180deg);padding:0 2px}
+.cell{min-height:104px;border:2px dashed var(--line);border-radius:14px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center}
+.cell small{font-size:12px;color:var(--mute);line-height:1.35}
+.cell span{font-weight:600;font-size:18px;color:var(--head)}
+.cell.right{border-style:solid;border-color:var(--ok)}.cell.wrong{border-style:solid;border-color:var(--no)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label.f{display:block;font-weight:600;font-size:15px;color:var(--head);margin:12px 0 4px}
+label.f small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+textarea,input[type=text],select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.pr{list-style:none;padding:0;margin:0}
+.pr li{border-bottom:1px solid var(--line)}
+.pr li:last-child{border:0}
+.pr button{width:100%;text-align:start;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--head)}
+.pr button::after{content:"+";color:var(--aqua);font-size:20px;line-height:1}
+.pr button[aria-expanded=true]::after{content:"−"}
+.pr div{padding:0 0 12px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--teal);color:var(--ivory);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(38px,11vw,54px);line-height:1;color:var(--pearl);font-weight:700}
+.stat span{font-size:15px}
+.src{font-size:13px;color:var(--mute)}
+.reveal[hidden]{display:none}
+.big{font-size:clamp(22px,5vw,26px);font-weight:600;color:var(--head);text-align:center;margin:14px 0}
+.preview{background:var(--teal);color:var(--ivory);border-radius:14px;padding:16px;font-size:18px;line-height:1.75;margin-top:14px}
+.preview em{font-style:normal;color:var(--pearl);border-bottom:1px dashed var(--pearl)}
+.ex{border-inline-start:3px solid var(--pearl);padding-inline-start:12px;margin:10px 0;color:var(--mute);font-size:16px}
+.asm{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.asm .sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.asm .sel3 label{font-size:13px;color:var(--mute)}
+.rank{list-style:none;padding:0;margin:12px 0 0;counter-reset:r}
+.rank li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--head);display:grid;place-items:center;font-weight:600}
+.rank li.top::before{background:var(--teal);color:var(--ivory)}
+.rank small{display:block;color:var(--mute);font-size:13px}
+.q{margin:16px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-of-type{border:0}
+.q p{font-weight:600}
+.q button{display:block;width:100%;text-align:start;min-height:44px;margin:6px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.5}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.q button.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+.steps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 44px 12px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--ivory);display:grid;place-items:center;font-weight:600;font-size:15px}
+.summary{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;line-height:1.7;max-height:320px;overflow:auto}
+.mentor{background:var(--teal);color:var(--ivory);border-radius:18px;padding:20px 18px;margin-bottom:18px}
+.mentor h2{font-size:22px;color:var(--pearl);margin-bottom:8px}
+.mentor p{margin:0}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 0 34px}
+a{color:var(--head)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.map a{display:block;color:inherit;text-decoration:none}
+.map li a b{display:block}
+.chip.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.chip.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,transparent)}
+.srt{border-bottom:1px solid var(--line);padding:10px 0}.srt:last-child{border:0}.srt p{margin:0;font-weight:600}.srt .chips{margin:8px 0 0}
+.checks{margin:14px 0}.ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--teal)}
+.calc{background:var(--soft);border-radius:14px;padding:14px;margin-top:14px}
+.crow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.crow:last-of-type{border:0}
+.crow b{font-size:22px;color:var(--head);white-space:nowrap}
+.from{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}.from small,.preview small{display:block;font-size:13px;color:var(--aqua);font-weight:600}
+.preview small{color:var(--pearl)}
+.mute{color:var(--mute)}
+.logrow{border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:10px}
+.logrow summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--head);cursor:pointer}
+.sel2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:6px 0 10px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--head);text-decoration:none;font-weight:600}
+.nav a.next{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a href="index.html"><img src="le-mark.png" alt="Life Easy · الصفحة الرئيسية للدورة"></a><span>Life Easy · دورة مجانية ذاتية التعلّم</span></div>
+<h1>أساسيات ريادة الأعمال</h1>
+<p class="sub">الوحدة 1 من 5: من الفكرة إلى المشكلة · نحو 35 دقيقة</p>
+<ol class="map" aria-label="وحدات الدورة"><li class="on"><a href="module-1.html"><b>1</b>من الفكرة إلى المشكلة</a></li><li class=""><a href="module-2.html"><b>2</b>تحدّث إلى عملائك</a></li><li class=""><a href="module-3.html"><b>3</b>القيمة وأول تجربة</a></li><li class=""><a href="module-4.html"><b>4</b>نموذج العمل والأرقام</a></li><li class=""><a href="module-5.html"><b>5</b>خطة 90 يوماً والعرض</a></li></ol>
+<div class="bar" role="progressbar" aria-label="تقدّمك في الوحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+<div class="prog"><span id="progtxt">لم تبدأ بعد</span><span>يُحفظ تقدّمك على هذا الجهاز</span></div>
+</div></header>
+
+<main><div class="wrap">
+<div class="intro"><h2>كيف تعمل الدورة</h2><p>خمس وحدات قصيرة تتعلّمها وحدك وبإيقاعك، دون فيديو: تقرأ فكرة قصيرة، ثم تطبّقها فوراً على فكرتك أنت. كل وحدة تنتهي بخطوة على منصة بذرة، ومرة في الشهر نلتقي في جلسة إرشاد جماعية مباشرة.</p></div>
+<nav class="toc" id="toc" aria-label="خطوات الوحدة"></nav>
+
+<section class="step" id="s1" data-t="من هو رائد الأعمال؟">
+<div class="kick">الخطوة 1 · 4 دقائق</div>
+<h2>من هو رائد الأعمال؟</h2>
+<p>الفرق بين رائد الأعمال وغيره ليس في الشهادة ولا في رأس المال، بل في أمرين معاً: <b>الابتكار</b>، و<b>القدرة على تحويله إلى عمل</b> يخدم الناس ويستمر.</p>
+<div class="task"><b>تمرين:</b> اختر دوراً، ثم اضغط المربع الذي يناسبه.</div>
+<div class="chips" id="roles"></div>
+<div class="grid2" id="quad">
+<div class="ax y">الابتكار ↑</div>
+<button class="cell" data-k="inv"><small>ابتكار عالٍ · إدارة أقل</small><span></span></button>
+<button class="cell" data-k="ent"><small>ابتكار عالٍ · إدارة عالية</small><span></span></button>
+<div class="ax y"></div>
+<button class="cell" data-k="emp"><small>ابتكار أقل · إدارة أقل</small><span></span></button>
+<button class="cell" data-k="mgr"><small>ابتكار أقل · إدارة عالية</small><span></span></button>
+<div></div><div class="ax" style="grid-column:2/4">مهارات الإدارة والأعمال ←</div>
+</div>
+<div class="row"><button class="btn" id="qcheck">تحقّق</button><button class="btn ghost" id="qreset">أعد المحاولة</button></div>
+<p class="fb" id="qfb" aria-live="polite"></p>
+<button class="btn donebtn" data-done="s1">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s2" data-t="دوافعك">
+<div class="kick">الخطوة 2 · 3 دقائق</div>
+<h2>لماذا تريد أن تكون ريادياً؟</h2>
+<p>الدوافع الداخلية تُبقيك مستمراً في الأيام الصعبة، والمكافآت الخارجية مشروعة ومهمة. لا يوجد جواب أفضل من غيره، المهم أن تعرف ما يحرّكك.</p>
+<div class="task"><b>تمرين:</b> اختر دافعين أو ثلاثة تشعر أنها لك.</div>
+<div class="chips" id="motives"></div>
+<p class="fb" id="mfb" aria-live="polite"></p>
+<button class="btn donebtn" data-done="s2">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s3" data-t="كيف يفكر الخبراء">
+<div class="kick">الخطوة 3 · 5 دقائق</div>
+<h2>كيف يفكر الرياديون الخبراء؟</h2>
+<p>درست الباحثة سارس سارسفاثي طريقة تفكير رياديين أسسوا شركات ناجحة، فوجدت أنهم لا يبدأون بخطة كبيرة، بل بما في أيديهم. هذه خمسة مبادئ منها:</p>
+<ul class="pr" id="principles"></ul>
+<p class="src">المصدر: Saras D. Sarasvathy، «Causation and Effectuation»، Academy of Management Review، 2001.</p>
+<button class="btn donebtn" data-done="s3">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s4" data-t="ما في يدك">
+<div class="kick">الخطوة 4 · 5 دقائق</div>
+<h2>ما في يدك</h2>
+<p>ابدأ مما تملكه الآن، لا مما ينقصك. اكتب بسرعة، لا يلزم أن يكون كاملاً.</p>
+<div class="cols">
+<div><label class="f" for="h_who">من أنا؟<small>مهاراتي، شغفي، قيمي</small></label><textarea id="h_who" data-save></textarea></div>
+<div><label class="f" for="h_know">ماذا أعرف؟<small>خبرتي، تعليمي، مجالي</small></label><textarea id="h_know" data-save></textarea></div>
+<div><label class="f" for="h_whom">من أعرف؟<small>أشخاص قد يساعدون أو يشترون</small></label><textarea id="h_whom" data-save></textarea></div>
+</div>
+<label class="f" for="h_loss">خسارتي المقبولة<small>كم من الوقت والمال أستطيع أن أخسر في الأشهر الثلاثة القادمة دون أن يضرني ذلك؟</small></label>
+<input type="text" id="h_loss" data-save>
+<button class="btn donebtn" data-done="s4">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s5" data-t="ماذا تقول البيانات">
+<div class="kick">الخطوة 5 · 3 دقائق</div>
+<h2>لماذا تُغلق الشركات الناشئة؟</h2>
+<div class="task"><b>خمّن أولاً:</b> ما السبب الأعمق الأكثر شيوعاً؟</div>
+<div class="chips" id="guess"></div>
+<div class="reveal" id="rev" hidden>
+<div class="stats">
+<div class="stat"><b>70%</b><span>نفد مالها، لكن هذا هو النهاية، لا السبب الجذري.</span></div>
+<div class="stat"><b>43%</b><span>لم تجد ملاءمة بين منتجها والسوق: صنعت شيئاً لم يحتجه العملاء بما يكفي.</span></div>
+</div>
+<p class="src">المصدر: CB Insights، «The top 9 reasons startups fail»، مارس 2026، تحليل 431 شركة ناشئة مدعومة برأس مال جريء أُغلقت منذ 2023. قد تذكر الشركة أكثر من سبب، لذلك لا يكون المجموع 100%.</p>
+<p class="big">أحِبَّ المشكلة، لا الحل.</p>
+</div>
+<button class="btn donebtn" data-done="s5">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s6" data-t="بيان المشكلة">
+<div class="kick">الخطوة 6 · 7 دقائق</div>
+<h2>اكتب فكرتك كمشكلة</h2>
+<p>الحل يبدأ بكلمة «تطبيق» أو «منصة». المشكلة تبدأ بإنسان وموقف. املأ الحقول وسترى بيانك يتكوّن تحتها.</p>
+<p class="ex">مثال توضيحي: بدل «تطبيق لطلب أكل البيت» نكتب: «أمهات عاملات في عمّان لا يجدن وقتاً لطبخ وجبة صحية لأطفالهن في أيام الدوام. يلجأن اليوم إلى الوجبات السريعة، فيدفعن أكثر ويأكل الأطفال طعاماً لا يرضين عنه.»</p>
+<label class="f" for="p_who">من عملاؤك بالضبط؟<small>ليس «كل الناس»: من هم، وأين؟</small></label><input type="text" id="p_who" data-save>
+<label class="f" for="p_pain">ما المشكلة التي يواجهونها؟</label><input type="text" id="p_pain" data-save>
+<label class="f" for="p_when">متى تحدث؟<small>الموقف أو اللحظة</small></label><input type="text" id="p_when" data-save>
+<label class="f" for="p_alt">كيف يحلّونها اليوم؟<small>البديل الحالي، حتى لو كان سيئاً</small></label><input type="text" id="p_alt" data-save>
+<label class="f" for="p_cost">ماذا يكلّفهم ذلك؟<small>وقت، مال، جهد، قلق</small></label><input type="text" id="p_cost" data-save>
+<div class="preview" id="pstate" aria-live="polite"></div>
+<div class="task"><b>راجع بيانك بثلاثة أسئلة:</b> هل يستطيع غريب أن يعرف من هو العميل بالضبط؟ هل يخلو البيان من ذكر الحل؟ هل رأيت المشكلة بعينك أو سمعتها من صاحبها؟</div>
+<button class="btn donebtn" data-done="s6">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s7" data-t="أخطر افتراضاتك">
+<div class="kick">الخطوة 7 · 6 دقائق</div>
+<h2>أخطر 3 افتراضات</h2>
+<p>كل فكرة تقوم على افتراضات لم تُختبر بعد. انظر إليها من ثلاث زوايا: <b>مرغوب</b> (هل يريده العميل ويدفع له؟)، <b>ممكن</b> (هل نستطيع تقديمه؟)، <b>مستدام</b> (هل يغطي تكلفته ويربح؟).</p>
+<div class="task"><b>تمرين:</b> اكتب 3 افتراضات، وقيّم أهمية كل منها والدليل الذي تملكه عليه. سنرتّبها لك.</div>
+<div id="asms"></div>
+<ol class="rank" id="rank"></ol>
+<p class="src">الطريقة مأخوذة من: David J. Bland وAlexander Osterwalder، Testing Business Ideas، 2019. الافتراض المهم الذي دليله قليل هو ما تختبره أولاً في الوحدة 2.</p>
+<button class="btn donebtn" data-done="s7">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s8" data-t="اختبار سريع">
+<div class="kick">الخطوة 8 · 3 دقائق</div>
+<h2>اختبر فهمك</h2>
+<div id="quiz"></div>
+<p class="fb" id="score" aria-live="polite"></p>
+<button class="btn donebtn" data-done="s8">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s9" data-t="طبّق على بذرة">
+<div class="kick">الخطوة 9 · 5 دقائق</div>
+<h2>طبّق على بذرة</h2>
+<p>بذرة منصة من Life Easy تساعدك على التحقق من فكرتك خطوة بخطوة، ولا تحتاج خطة عمل لتبدأ.</p>
+<ol class="steps">
+<li>افتح <a href="https://bethra.co" target="_blank" rel="noopener">bethra.co</a> وأنشئ حسابك.</li>
+<li>اختر «ازرع فكرتك» والصق بيان المشكلة الذي كتبته هنا، أو اختر فكرة من مكتبة الأفكار.</li>
+<li>اقرأ درجتك الأولى، ولاحظ ما يرفعها وما يخفضها.</li>
+</ol>
+<label class="f" for="sum">ملخص عملك في هذه الوحدة</label>
+<div class="summary" id="sum" tabindex="0"></div>
+<div class="row"><button class="btn" id="copy">انسخ الملخص</button><span class="fb" id="cfb" aria-live="polite"></span></div>
+<button class="btn donebtn" data-done="s9">أكملت هذه الخطوة</button>
+</section>
+
+<section class="step" id="s10" data-t="قبل الوحدة 2">
+<div class="kick">قبل الوحدة 2 · نحو ساعة خلال الأسبوع</div>
+<h2>مهمتك</h2>
+<ol class="steps">
+<li><b>دفتر ملاحظة المشكلة:</b> سجّل 3 مواقف حقيقية رأيت فيها المشكلة عند غيرك: من، متى، وكيف تصرّف.</li>
+<li><b>5 أسماء:</b> اكتب 5 أشخاص من عملائك المحتملين لتتحدث معهم. الوحدة 2 تعلّمك كيف تسألهم دون أن توجّه إجاباتهم.</li>
+</ol>
+<label class="f" for="names">أسماء الأشخاص الخمسة</label><textarea id="names" data-save></textarea>
+<button class="btn donebtn" data-done="s10">أكملت هذه الخطوة</button>
+</section>
+
+<div class="mentor"><h2>جلسة الإرشاد الشهرية</h2><p>مرة في الشهر نلتقي مباشرة على Google Meet لمدة 55 دقيقة. أحضر عملك من الوحدات، وسنراجعه معاً ونجيب عن أسئلتكم. يُعلن عن الموعد لاحقاً. الجلسة إرشادية، والدورة لا تمنح شهادات.</p></div>
+<nav class="nav" aria-label="التنقل بين الوحدات"><a href="index.html">→ صفحة الدورة</a><a class="next" href="module-2.html">الوحدة 2 ←</a></nav>
+</div></main>
+<footer>Life Easy · أساسيات ريادة الأعمال · دورة مجانية · التطبيق على بذرة</footer>
+
+<script>
+{
+const KEY='le-course-m1';
+let st={done:{},quad:{},motives:[],guess:null,quiz:{},asm:[{},{},{}],f:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const steps=[...document.querySelectorAll('section.step')];
+
+// toc + progress
+function prog(){
+  const n=steps.filter(s=>st.done[s.id]).length,pct=Math.round(n/steps.length*100);
+  $('barfill').style.width=pct+'%';document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',pct);
+  $('progtxt').textContent=n?`أكملت ${n} من ${steps.length} خطوات`:'لم تبدأ بعد';
+  $('toc').innerHTML=steps.map((s,i)=>`<a href="#${s.id}" class="${st.done[s.id]?'done':''}">${i+1}. ${esc(s.dataset.t)}</a>`).join('');
+  document.querySelectorAll('[data-done]').forEach(b=>{const d=st.done[b.dataset.done];b.classList.toggle('is',!!d);b.textContent=d?'تمّت ✓':'أكملت هذه الخطوة'});
+}
+document.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.done;st.done[id]=!st.done[id];save();prog();
+  if(st.done[id]){const nx=$(id).nextElementSibling;if(nx&&nx.matches('section.step'))nx.scrollIntoView({block:'start'})}
+}));
+
+// 1 quadrant
+const roles=[['ent','رائد أعمال'],['mgr','مدير'],['inv','مخترع'],['emp','موظف']];
+let pick=null;
+function drawQuad(){
+  const used=Object.values(st.quad);
+  $('roles').innerHTML=roles.map(([k,t])=>`<button class="chip ${pick===k?'sel':''} ${used.includes(k)?'used':''}" data-r="${k}">${t}</button>`).join('');
+  document.querySelectorAll('#quad .cell').forEach(c=>{const r=st.quad[c.dataset.k];c.querySelector('span').textContent=r?roles.find(x=>x[0]===r)[1]:'';c.classList.remove('right','wrong')});
+}
+$('roles').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;pick=pick===b.dataset.r?null:b.dataset.r;drawQuad()});
+$('quad').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;
+  if(!pick){$('qfb').className='fb';$('qfb').textContent='اختر دوراً من الأعلى أولاً.';return}
+  for(const k in st.quad)if(st.quad[k]===pick)delete st.quad[k];
+  st.quad[c.dataset.k]=pick;pick=null;save();drawQuad();$('qfb').textContent='';});
+$('qcheck').addEventListener('click',()=>{
+  const cells=[...document.querySelectorAll('#quad .cell')];let ok=0;
+  cells.forEach(c=>{const r=st.quad[c.dataset.k];if(!r)return;const good=r===c.dataset.k;ok+=good;c.classList.add(good?'right':'wrong')});
+  const fb=$('qfb');
+  if(Object.keys(st.quad).length<4){fb.className='fb no';fb.textContent='ضع الأدوار الأربعة أولاً.';return}
+  fb.className='fb '+(ok===4?'ok':'no');
+  fb.textContent=ok===4?'أحسنت. رائد الأعمال يجمع الابتكار ومهارات الأعمال معاً، والمهارات تُتعلّم.':`أصبت ${ok} من 4. تذكّر: المخترع يبتكر دون أن يبني عملاً، والمدير يُدير ما هو موجود.`;
+});
+$('qreset').addEventListener('click',()=>{st.quad={};pick=null;save();drawQuad();$('qfb').textContent=''});
+
+// 2 motives
+const motives=[['i','الاستقلالية والقرار بيدي'],['i','الشغف بمجال أو مشكلة'],['i','الأثر في الناس والمجتمع'],['i','التعلّم والتحدي'],['e','الدخل وبناء الثروة'],['e','المرونة في الوقت والمكان'],['e','المكانة والتقدير'],['e','بناء أصل يبقى']];
+function drawMot(){
+  $('motives').innerHTML=motives.map(([k,t],i)=>`<button class="chip ${st.motives.includes(i)?'sel':''}" data-m="${i}" aria-pressed="${st.motives.includes(i)}">${t}</button>`).join('');
+  const sel=st.motives.map(i=>motives[i][0]),ni=sel.filter(x=>x==='i').length,ne=sel.length-ni,fb=$('mfb');
+  fb.className='fb ok';
+  fb.textContent=!sel.length?'':ni&&ne?'مزيج من الدوافع الداخلية والخارجية، وهذا يمنحك طاقة للبدء وسبباً للاستمرار.':ni?'دوافعك داخلية: ستساعدك على الصبر. لا تنسَ أن المشروع يحتاج دخلاً ليستمر.':'دوافعك خارجية، وهي مشروعة. ابحث أيضاً عن مشكلة تهتم بها لتصبر في الأيام الصعبة.';
+}
+$('motives').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.dataset.m;
+  st.motives=st.motives.includes(i)?st.motives.filter(x=>x!==i):[...st.motives,i];save();drawMot()});
+
+// 3 principles
+const pr=[['ابدأ بما في يدك','لا تنتظر المال أو الفرصة الكاملة. ابدأ من ثلاثة أسئلة: من أنت؟ ماذا تعرف؟ ومن تعرف؟'],['الخسارة المقبولة','قرّر كم تتحمّل أن تخسر من وقت ومال، لا كم تتوقع أن تربح. هذا يجعلك تجرّب بشجاعة وأمان.'],['اللحاف المرقّع','ابنِ شراكات مع من يلتزم معك مبكراً: عميل أول، مورّد، شريك. كل شريك يضيف قطعة إلى مشروعك.'],['حوّل المفاجآت إلى فرص','حين يحدث ما لم تتوقعه، اسأل: كيف أستفيد منه؟ كثير من المشاريع وُلدت من مفاجأة.'],['الطيار في الطائرة','المستقبل لا يُتنبأ به، بل تصنعه بأفعالك وقراراتك الصغيرة كل يوم.']];
+$('principles').innerHTML=pr.map(([h,b],i)=>`<li><button aria-expanded="false" aria-controls="pr${i}">${i+1}. ${h}</button><div id="pr${i}" hidden>${b}</div></li>`).join('');
+$('principles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);$(b.getAttribute('aria-controls')).hidden=o});
+
+// 5 guess
+const guesses=['نفاد المال','منتج لا يحتاجه السوق بما يكفي','توقيت سيئ','خلاف المؤسسين'];
+function drawGuess(){
+  $('guess').innerHTML=guesses.map((t,i)=>`<button class="chip ${st.guess===i?'sel':''}" data-g="${i}">${t}</button>`).join('');
+  $('rev').hidden=st.guess===null;
+}
+$('guess').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st.guess=+b.dataset.g;save();drawGuess()});
+
+// fields
+document.querySelectorAll('[data-save]').forEach(el=>{el.value=st.f[el.id]||'';el.addEventListener('input',()=>{st.f[el.id]=el.value;save();if(el.id.startsWith('p_'))drawPS();sumUp()})});
+function drawPS(){
+  const v=k=>(st.f[k]||'').trim(),w=s=>s?`<em>${esc(s)}</em>`:'…';
+  $('pstate').innerHTML=`${w(v('p_who'))} يواجهون مشكلة ${w(v('p_pain'))} عندما ${w(v('p_when'))}. يحلّونها اليوم بـ${w(v('p_alt'))}، وهذا يكلّفهم ${w(v('p_cost'))}.`;
+}
+const psText=()=>{const v=k=>(st.f[k]||'').trim();return v('p_who')?`${v('p_who')} يواجهون مشكلة ${v('p_pain')} عندما ${v('p_when')}. يحلّونها اليوم بـ${v('p_alt')}، وهذا يكلّفهم ${v('p_cost')}.`:''};
+
+// 7 assumptions
+const types=['مرغوب','ممكن','مستدام'],imp=['عالية','متوسطة','منخفضة'],ev=['لا دليل','بعض الدليل','دليل قوي'];
+const opt=(arr,val)=>arr.map((t,i)=>`<option value="${i}" ${+val===i?'selected':''}>${t}</option>`).join('');
+$('asms').innerHTML=[0,1,2].map(i=>{const a=st.asm[i]||{};return `<div class="asm" data-a="${i}">
+<label class="f" for="a${i}">الافتراض ${i+1}</label><input type="text" id="a${i}" data-k="t" value="${esc(a.t||'')}" placeholder="${['العملاء مستعدون للدفع مقابل…','نستطيع أن نجد / نصنع…','التكلفة أقل من السعر الذي سيدفعونه…'][i]}">
+<div class="sel3"><div><label for="at${i}">النوع</label><select id="at${i}" data-k="ty">${opt(types,a.ty??0)}</select></div>
+<div><label for="ai${i}">الأهمية</label><select id="ai${i}" data-k="im">${opt(imp,a.im??0)}</select></div>
+<div><label for="ae${i}">الدليل</label><select id="ae${i}" data-k="ev">${opt(ev,a.ev??0)}</select></div></div></div>`}).join('');
+$('asms').addEventListener('input',e=>{const box=e.target.closest('[data-a]');if(!box)return;const i=+box.dataset.a,k=e.target.dataset.k;
+  st.asm[i]=st.asm[i]||{};st.asm[i][k]=k==='t'?e.target.value:+e.target.value;save();drawRank();sumUp()});
+const ranked=()=>st.asm.map((a,i)=>({...a,i})).filter(a=>(a.t||'').trim()).map(a=>({...a,s:(3-(a.im??0))*(3-(a.ev??0))})).sort((x,y)=>y.s-x.s);
+function drawRank(){
+  const r=ranked();
+  $('rank').innerHTML=r.length?r.map((a,j)=>`<li class="${j===0?'top':''}"><span>${esc(a.t)}<small>${types[a.ty??0]} · أهمية ${imp[a.im??0]} · ${ev[a.ev??0]}${j===0?' · اختبره أولاً':''}</small></span></li>`).join(''):'';
+}
+
+// 8 quiz
+const quiz=[
+['سلمى معها 300 دولار ووقت في المساء، ولا تعرف إن كان العملاء سيدفعون. ماذا يقترح مبدأ «الخسارة المقبولة»؟',['أن تقترض لتبني المنتج كاملاً من البداية','أن تجرّب بما تتحمّل خسارته، مثل 10 وجبات لجيرانها هذا الأسبوع','أن تنتظر حتى تكتمل دراسة جدوى مفصّلة'],1,'التجربة الصغيرة تكشف الحقيقة بتكلفة تتحمّلها.'],
+['أي جملة هي بيان مشكلة جيد؟',['تطبيق ذكي لطلب أكل البيت','كل الناس يحبون الأكل الصحي','موظفات في عمّان لا يجدن وقتاً لتحضير غداء أطفالهن في أيام الدوام، فيشترين وجبات سريعة مكلفة'],2,'فيها عميل محدد، وموقف، وبديل حالي، وتكلفة.'],
+['بحسب CB Insights 2026، ما الذي يقف غالباً خلف نفاد المال؟',['ضعف الملاءمة بين المنتج والسوق','كثرة الموظفين','ارتفاع أسعار الإعلانات'],0,'نفاد المال هو النهاية؛ والسبب الأعمق الأكثر ذكراً هو أن السوق لم يحتج المنتج بما يكفي.'],
+['أي افتراض تختبره أولاً؟',['مهم ولديك عليه دليل قوي','مهم ولا تملك عليه دليلاً','غير مهم ولا تملك عليه دليلاً'],1,'هذا الافتراض إن كان خاطئاً يُسقط الفكرة كلها، ولا تعرف بعد إن كان صحيحاً.']];
+function drawQuiz(){
+  $('quiz').innerHTML=quiz.map(([q,o,a,why],i)=>{const ans=st.quiz[i];return `<div class="q"><p>${i+1}. ${q}</p>${o.map((t,j)=>`<button data-q="${i}" data-o="${j}" class="${ans===undefined?'':j===a?'right':j===ans?'wrong':''}">${t}</button>`).join('')}<div class="fb ${ans===a?'ok':'no'}">${ans===undefined?'':(ans===a?'صحيح. ':'ليس تماماً. ')+why}</div></div>`}).join('');
+  const n=Object.keys(st.quiz).length,c=quiz.filter((q,i)=>st.quiz[i]===q[2]).length;
+  $('score').className='fb ok';$('score').textContent=n===quiz.length?`نتيجتك: ${c} من ${quiz.length}.`:'';
+}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;st.quiz[b.dataset.q]=+b.dataset.o;save();drawQuiz()});
+
+// 9 summary
+function sumText(){
+  const v=k=>(st.f[k]||'').trim(),L=[];
+  L.push('أساسيات ريادة الأعمال · الوحدة 1');
+  if(st.motives.length)L.push('دوافعي: '+st.motives.map(i=>motives[i][1]).join('، '));
+  if(v('h_who')||v('h_know')||v('h_whom'))L.push('ما في يدي:\n- من أنا: '+v('h_who')+'\n- ماذا أعرف: '+v('h_know')+'\n- من أعرف: '+v('h_whom'));
+  if(v('h_loss'))L.push('خسارتي المقبولة: '+v('h_loss'));
+  if(psText())L.push('بيان المشكلة: '+psText());
+  const r=ranked();if(r.length)L.push('افتراضاتي مرتّبة:\n'+r.map((a,j)=>`${j+1}. ${a.t} (${types[a.ty??0]}، أهمية ${imp[a.im??0]}، ${ev[a.ev??0]})`).join('\n'));
+  return L.join('\n\n');
+}
+function sumUp(){$('sum').textContent=sumText().split('\n').length>1?sumText():'سيظهر هنا ملخص ما كتبته في الخطوات السابقة.'}
+$('copy').addEventListener('click',()=>{
+  const t=sumText(),fb=$('cfb');
+  navigator.clipboard.writeText(t).then(()=>{fb.className='fb ok';fb.textContent='نُسخ الملخص.'}).catch(()=>{
+    const r=document.createRange();r.selectNodeContents($('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    fb.className='fb';fb.textContent='حدّدت النص لك، انسخه يدوياً.'});
+});
+
+
+drawQuad();drawMot();drawGuess();drawPS();drawRank();drawQuiz();sumUp();prog();
+}
+</script>
+</body>
+</html>

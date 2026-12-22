@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أساسيات ريادة الأعمال · Life Easy</title>
+<meta name="claude:search" content="The home page of a free Arabic self-paced entrepreneurship course by Life Easy: five interactive modules from idea to a 90-day plan, with progress shown per module, a monthly live mentoring session and practice on the Bethra platform. Deep teal and ivory design, like an online course catalogue or learning path.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#0F3E4A;--pearl:#E8DCC4;--ivory:#F5F3EE;--aqua:#5E9196;--night:#0B1A1E;
+--bg:light-dark(#F5F3EE,#0B1A1E);--ink:light-dark(#13252B,#EEF1EF);--mute:light-dark(#56666B,#A9BCBF);--card:light-dark(#FFFFFF,#12262C);
+--line:light-dark(#E4DDCF,#22393F);--soft:light-dark(#EFE8DA,#183037);--head:light-dark(#0F3E4A,#E8DCC4);--ok:light-dark(#2F6B4F,#8FD1B0);--no:light-dark(#A4402B,#F0A28F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0}
+p{margin:0 0 12px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--teal);color:var(--ivory);padding:22px 0 28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--pearl)}
+.brand img{width:44px;height:44px;border-radius:11px;flex:none}
+header h1{font-size:clamp(32px,8vw,48px);margin:22px 0 6px;color:var(--ivory)}
+.sub{color:var(--pearl);font-size:19px;margin:0 0 20px}
+.map{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.map li{background:rgba(245,243,238,.08);border:1px solid rgba(232,220,196,.2);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.35;color:var(--pearl)}
+.map li b{display:block;font-size:20px;color:var(--ivory)}
+.map li.on{background:var(--pearl);color:var(--teal);border-color:var(--pearl)}.map li.on b{color:var(--teal)}
+.bar{height:10px;border-radius:5px;background:rgba(245,243,238,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pearl);transition:width .4s}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--pearl);margin-top:8px}
+main{padding:22px 0 40px}
+.intro{background:var(--card);border-radius:16px;padding:18px;margin-bottom:18px}
+.intro h2{font-size:20px;color:var(--head);margin-bottom:8px}
+.intro p:last-child{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.toc a{text-decoration:none;color:var(--head);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.toc a.done{background:var(--soft)}.toc a.done::after{content:"✓";color:var(--ok)}
+section.step{background:var(--card);border-radius:18px;padding:20px 18px;margin-bottom:18px;scroll-margin-top:12px}
+.kick{font-size:14px;color:var(--aqua);font-weight:600;margin-bottom:4px}
+section.step h2{font-size:clamp(23px,5vw,28px);color:var(--head);margin-bottom:12px}
+.task{background:var(--soft);border-radius:12px;padding:12px 14px;margin:14px 0}
+.task b{color:var(--head)}
+.btn{min-height:44px;border:0;border-radius:12px;padding:0 18px;background:var(--teal);color:var(--ivory);font-weight:600;cursor:pointer}
+:root[data-theme=dark] .btn{background:var(--pearl);color:var(--teal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--pearl);color:var(--teal)}}
+.btn.ghost{background:transparent;color:var(--head);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.donebtn{margin-top:16px;width:100%}
+.donebtn.is{background:var(--soft);color:var(--ok)}
+.fb{font-size:15px;margin-top:10px;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip.sel{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.chip.used{opacity:.35}
+.grid2{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.ax{font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.ax.y{writing-mode:vertical-rl;transform:rotate(180deg);padding:0 2px}
+.cell{min-height:104px;border:2px dashed var(--line);border-radius:14px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center}
+.cell small{font-size:12px;color:var(--mute);line-height:1.35}
+.cell span{font-weight:600;font-size:18px;color:var(--head)}
+.cell.right{border-style:solid;border-color:var(--ok)}.cell.wrong{border-style:solid;border-color:var(--no)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label.f{display:block;font-weight:600;font-size:15px;color:var(--head);margin:12px 0 4px}
+label.f small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+textarea,input[type=text],select{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.pr{list-style:none;padding:0;margin:0}
+.pr li{border-bottom:1px solid var(--line)}
+.pr li:last-child{border:0}
+.pr button{width:100%;text-align:start;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--head)}
+.pr button::after{content:"+";color:var(--aqua);font-size:20px;line-height:1}
+.pr button[aria-expanded=true]::after{content:"−"}
+.pr div{padding:0 0 12px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--teal);color:var(--ivory);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(38px,11vw,54px);line-height:1;color:var(--pearl);font-weight:700}
+.stat span{font-size:15px}
+.src{font-size:13px;color:var(--mute)}
+.reveal[hidden]{display:none}
+.big{font-size:clamp(22px,5vw,26px);font-weight:600;color:var(--head);text-align:center;margin:14px 0}
+.preview{background:var(--teal);color:var(--ivory);border-radius:14px;padding:16px;font-size:18px;line-height:1.75;margin-top:14px}
+.preview em{font-style:normal;color:var(--pearl);border-bottom:1px dashed var(--pearl)}
+.ex{border-inline-start:3px solid var(--pearl);padding-inline-start:12px;margin:10px 0;color:var(--mute);font-size:16px}
+.asm{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.asm .sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.asm .sel3 label{font-size:13px;color:var(--mute)}
+.rank{list-style:none;padding:0;margin:12px 0 0;counter-reset:r}
+.rank li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank li::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--head);display:grid;place-items:center;font-weight:600}
+.rank li.top::before{background:var(--teal);color:var(--ivory)}
+.rank small{display:block;color:var(--mute);font-size:13px}
+.q{margin:16px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-of-type{border:0}
+.q p{font-weight:600}
+.q button{display:block;width:100%;text-align:start;min-height:44px;margin:6px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.5}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.q button.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+.steps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 44px 12px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--ivory);display:grid;place-items:center;font-weight:600;font-size:15px}
+.summary{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;line-height:1.7;max-height:320px;overflow:auto}
+.mentor{background:var(--teal);color:var(--ivory);border-radius:18px;padding:20px 18px;margin-bottom:18px}
+.mentor h2{font-size:22px;color:var(--pearl);margin-bottom:8px}
+.mentor p{margin:0}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 0 34px}
+a{color:var(--head)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.map a{display:block;color:inherit;text-decoration:none}
+.map li a b{display:block}
+.chip.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.chip.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,transparent)}
+.srt{border-bottom:1px solid var(--line);padding:10px 0}.srt:last-child{border:0}.srt p{margin:0;font-weight:600}.srt .chips{margin:8px 0 0}
+.checks{margin:14px 0}.ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;min-height:44px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--teal)}
+.calc{background:var(--soft);border-radius:14px;padding:14px;margin-top:14px}
+.crow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.crow:last-of-type{border:0}
+.crow b{font-size:22px;color:var(--head);white-space:nowrap}
+.from{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}.from small,.preview small{display:block;font-size:13px;color:var(--aqua);font-weight:600}
+.preview small{color:var(--pearl)}
+.mute{color:var(--mute)}
+.logrow{border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:10px}
+.logrow summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--head);cursor:pointer}
+.sel2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:6px 0 10px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--head);text-decoration:none;font-weight:600}
+.nav a.next{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+
+.hero{padding:28px 0 40px}.hero h1{font-size:clamp(38px,10vw,58px)}.hero .sub{font-size:19px;max-width:560px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--pearl);color:var(--teal);font-weight:700;text-decoration:none;font-size:18px}
+.hh{font-size:24px;color:var(--head);margin:26px 0 12px}
+.path{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.mod{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.mod .num{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--head);display:grid;place-items:center;font-size:22px;font-weight:700}
+.mod.fin .num{background:var(--teal);color:var(--ivory)}
+.mod b{display:block;font-size:19px;color:var(--head)}.mod small{display:block;color:var(--mute);font-size:14px}
+.mbar{display:block;height:6px;border-radius:3px;background:var(--soft);margin-top:8px;overflow:hidden}.mbar i{display:block;height:100%;width:0;background:var(--aqua)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:18px}
+.how div{background:var(--card);border-radius:16px;padding:16px}.how b{color:var(--head);font-size:18px}.how p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="brand"><img src="le-mark.png" alt="Life Easy"><span>Life Easy · دورة مجانية</span></div>
+<h1>أساسيات ريادة الأعمال</h1>
+<p class="sub">من فكرة في رأسك إلى خطة 90 يوماً وعرض في دقيقة. خمس وحدات تفاعلية تتعلّمها وحدك وبإيقاعك، دون فيديو.</p>
+<a class="cta" id="cta" href="module-1.html">ابدأ الوحدة 1</a>
+</div></header>
+<main><div class="wrap">
+<h2 class="hh">مسار الدورة</h2>
+<ol class="path"><li><a href="module-1.html" class="mod" data-m="1" data-total="10"><span class="num">1</span><span class="mt"><b>من الفكرة إلى المشكلة</b><small>10 خطوات · نحو 35 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-2.html" class="mod" data-m="2" data-total="10"><span class="num">2</span><span class="mt"><b>تحدّث إلى عملائك</b><small>10 خطوات · نحو 40 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-3.html" class="mod" data-m="3" data-total="10"><span class="num">3</span><span class="mt"><b>القيمة وأول تجربة</b><small>10 خطوات · نحو 40 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-4.html" class="mod" data-m="4" data-total="9"><span class="num">4</span><span class="mt"><b>نموذج العمل والأرقام</b><small>9 خطوات · نحو 45 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-5.html" class="mod" data-m="5" data-total="9"><span class="num">5</span><span class="mt"><b>خطة 90 يوماً والعرض</b><small>9 خطوات · نحو 45 دقيقة</small><span class="mbar"><i></i></span></span></a></li></ol>
+<h2 class="hh">كيف تعمل</h2>
+<div class="how">
+<div><b>اقرأ قليلاً</b><p>كل خطوة فكرة قصيرة واحدة، بلغة بسيطة ومصادر حديثة.</p></div>
+<div><b>طبّق فوراً</b><p>تمارين على فكرتك أنت، واختبارات قصيرة تشرح كل إجابة.</p></div>
+<div><b>انقل إلى بذرة</b><p>في نهاية كل وحدة تنسخ ملخصك إلى منصة بذرة لتتابع التحقق من فكرتك.</p></div>
+</div>
+<div class="mentor"><h2>جلسة الإرشاد الشهرية</h2><p>مرة في الشهر نلتقي مباشرة على Google Meet لمدة 55 دقيقة. أحضر عملك من الوحدات، وسنراجعه معاً ونجيب عن أسئلتكم. يُعلن عن الموعد لاحقاً. الجلسة إرشادية، والدورة لا تمنح شهادات.</p></div>
+<p class="note">ما تكتبه يبقى على جهازك فقط ولا يُرسل إلى أحد. إن غيّرت الجهاز أو المتصفح ستبدأ من جديد، فانسخ ملخصك في نهاية كل وحدة.</p>
+</div></main>
+<footer>Life Easy · أساسيات ريادة الأعمال · دورة مجانية · التطبيق على بذرة</footer>
+<script>
+{
+const m=[...document.querySelectorAll('.mod')];let next=null;
+m.forEach(a=>{let d=0;try{const s=JSON.parse(localStorage.getItem('le-course-m'+a.dataset.m)||'null');d=s&&s.done?Object.values(s.done).filter(Boolean).length:0}catch(e){}
+ const t=+a.dataset.total,p=Math.min(100,Math.round(d/t*100));a.querySelector('.mbar i').style.width=p+'%';
+ if(p===100)a.classList.add('fin');if(p<100&&next===null)next={n:a.dataset.m,started:d>0}});
+const c=document.getElementById('cta');
+if(next&&next.n!=='1'||next&&next.started){c.href='module-'+next.n+'.html';c.textContent='تابع الوحدة '+next.n}
+if(!next){c.href='module-5.html';c.textContent='أكملت الدورة، راجع وحداتك'}
+}
+</script>
+</body>
+</html>
