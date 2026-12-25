@@ -152,7 +152,7 @@ html{scroll-behavior:smooth}
 <div class="intro"><h2>كيف تعمل هذه الوحدة</h2><p>اقرأ الفكرة القصيرة في كل خطوة، ثم طبّقها على مشروعك. ما تكتبه يُحفظ على جهازك، وفي النهاية تنسخ ملخصك إلى بذرة.</p></div>
 <nav class="toc" id="toc" aria-label="خطوات الوحدة"></nav>
 <div id="steps"></div>
-<div class="mentor"><h2>جلسة الإرشاد الشهرية</h2><p>مرة في الشهر نلتقي مباشرة على Google Meet لمدة 55 دقيقة. أحضر عملك من الوحدات، وسنراجعه معاً ونجيب عن أسئلتكم. يُعلن عن الموعد لاحقاً. الجلسة إرشادية، والدورة لا تمنح شهادات.</p></div>
+<div class="mentor"><h2>جلسة الإرشاد المباشرة</h2><p>نلتقي مباشرة على Google Meet لمدة 55 دقيقة. أحضر عملك من الوحدات، وسنراجعه معاً ونجيب عن أسئلتكم. يُعلن عن الموعد لاحقاً. الجلسة إرشادية، والدورة لا تمنح شهادات.</p></div>
 <nav class="nav" aria-label="التنقل بين الوحدات"><a href="module-4.html">→ الوحدة 4</a><a href="index.html">صفحة الدورة</a><a class="next" href="index.html">صفحة الدورة ←</a></nav>
 </div></main>
 <footer>Life Easy · أساسيات ريادة الأعمال · دورة مجانية · التطبيق على بذرة</footer>
@@ -279,7 +279,7 @@ drawSort();drawQuiz();dyn();prog();
 }
 </script>
 <!--bsu-->
-<form name="bethra-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="consent"><input name="module"><input name="bot-field"></form>
+<form name="bethra-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="consent"><input name="module"><input name="src"><input name="bot-field"></form>
 <script>(function(){
 var K='le-bethra-signup',CODE='FREE-LEARN',SIGN='https://bethra.co/signup',CHK='https://bethra.co/checkout?plan=pro&billing=annual';
 var MOD=(location.pathname.match(/module-(\d)/)||[])[1]||'';
@@ -317,7 +317,7 @@ fb.className='fb';
 if(!name){fb.textContent='اكتب اسمك من فضلك.';fb.className='fb no';f.name.focus();return;}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fb.textContent='اكتب بريداً إلكترونياً صحيحاً.';fb.className='fb no';f.email.focus();return;}
 btn.disabled=true;fb.textContent='جارٍ الإرسال…';
-var body=new URLSearchParams({'form-name':'bethra-signup',name:name,email:email,consent:f.consent.checked?'yes':'no',module:MOD,'bot-field':f['bot-field'].value});
+var body=new URLSearchParams({'form-name':'bethra-signup',name:name,email:email,consent:f.consent.checked?'yes':'no',module:MOD,src:(function(){try{return localStorage.getItem('le-src')||'direct'}catch(x){return 'direct'}})(),'bot-field':f['bot-field'].value});
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(function(r){
 if(!r.ok)throw new Error(r.status);
 var d={name:name,email:email};try{localStorage.setItem(K,JSON.stringify(d))}catch(x){}
@@ -332,6 +332,16 @@ if(navigator.clipboard)navigator.clipboard.writeText(CODE).then(ok,function(){fb
 });
 if(document.readyState!=='loading')scan();else document.addEventListener('DOMContentLoaded',scan);
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();</script>
+<!--le-src-iab-->
+<script>(function(){
+try{var q=new URLSearchParams(location.search).get('src');if(q&&/^[a-z0-9_-]{1,20}$/i.test(q)&&!localStorage.getItem('le-src'))localStorage.setItem('le-src',q.toLowerCase());}catch(e){}
+var ua=navigator.userAgent||'';
+if(/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua)){
+var d=document.createElement('div');d.setAttribute('role','note');
+d.style.cssText='background:#E8DCC4;color:#0F3E4A;font:600 15px/1.6 "Readex Pro",system-ui,sans-serif;padding:10px 16px;text-align:center';
+d.textContent='افتح الدورة في متصفحك ليُحفظ عملك: اضغط ⋯ أعلى الشاشة ثم «افتح في المتصفح». ما تكتبه هنا داخل التطبيق قد يضيع.';
+document.body.insertBefore(d,document.body.firstChild);}
 })();</script>
 </body>
 </html>
