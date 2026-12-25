@@ -143,6 +143,14 @@ html{scroll-behavior:smooth}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:18px}
 .how div{background:var(--card);border-radius:16px;padding:16px}.how b{color:var(--head);font-size:18px}.how p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .note{color:var(--mute);font-size:14px}
+.early{background:var(--card);border-radius:18px;padding:20px 18px;margin-bottom:18px;border:2px solid var(--pearl)}
+.early h2{font-size:22px;color:var(--head);margin-bottom:6px}
+.early input[type=email],.early input[type=text]{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.early .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.early .ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;min-height:44px;cursor:pointer;font-size:15px}
+.early .ck input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--teal)}
+.early .fb{font-size:15px;margin-top:10px;min-height:1.5em}.early .fb.ok{color:var(--ok)}.early .fb.no{color:var(--no)}
+.early .src{font-size:13px;color:var(--mute);margin-top:8px}
 </style>
 </head>
 <body>
@@ -153,6 +161,7 @@ html{scroll-behavior:smooth}
 <a class="cta" id="cta" href="module-1.html">ابدأ الوحدة 1</a>
 </div></header>
 <main><div class="wrap">
+<section class="early" id="early" data-early aria-labelledby="early-h"></section>
 <h2 class="hh">مسار الدورة</h2>
 <ol class="path"><li><a href="module-1.html" class="mod" data-m="1" data-total="10"><span class="num">1</span><span class="mt"><b>من الفكرة إلى المشكلة</b><small>10 خطوات · نحو 35 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-2.html" class="mod" data-m="2" data-total="10"><span class="num">2</span><span class="mt"><b>تحدّث إلى عملائك</b><small>10 خطوات · نحو 40 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-3.html" class="mod" data-m="3" data-total="10"><span class="num">3</span><span class="mt"><b>القيمة وأول تجربة</b><small>10 خطوات · نحو 40 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-4.html" class="mod" data-m="4" data-total="9"><span class="num">4</span><span class="mt"><b>نموذج العمل والأرقام</b><small>9 خطوات · نحو 45 دقيقة</small><span class="mbar"><i></i></span></span></a></li><li><a href="module-5.html" class="mod" data-m="5" data-total="9"><span class="num">5</span><span class="mt"><b>خطة 90 يوماً والعرض</b><small>9 خطوات · نحو 45 دقيقة</small><span class="mbar"><i></i></span></span></a></li></ol>
 <h2 class="hh">كيف تعمل</h2>
@@ -176,5 +185,45 @@ if(next&&next.n!=='1'||next&&next.started){c.href='module-'+next.n+'.html';c.tex
 if(!next){c.href='module-5.html';c.textContent='أكملت الدورة، راجع وحداتك'}
 }
 </script>
+<form name="bethra-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="consent"><input name="module"><input name="src"><input name="bot-field"></form>
+<script>(function(){
+var K='le-bethra-signup',el=document.querySelector('[data-early]');if(!el)return;
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function saved(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function done(d){var f=d&&d.name?String(d.name).trim().split(/\s+/)[0]:'';
+el.innerHTML='<h2 id="early-h">سجّلناك'+(f?'، '+esc(f):'')+'</h2><p>ستصلك أخبار جلسة الإرشاد المباشرة على بريدك. ابدأ الوحدة 1 الآن، وفي نهاية كل وحدة تجد خطوة التطبيق على بذرة.</p>';}
+function form(){
+el.innerHTML='<h2 id="early-h">سجّل قبل أن تبدأ</h2>'+
+'<p>اكتب اسمك وبريدك لتصلك أخبار جلسة الإرشاد المباشرة، ويُعلن موعدها لاحقاً. التسجيل لا يلزمك بشيء.</p>'+
+'<form data-early-form novalidate>'+
+'<label class="f" for="ea-n">اسمك</label><input type="text" id="ea-n" name="name" autocomplete="name" required>'+
+'<label class="f" for="ea-e">بريدك الإلكتروني</label><input type="email" id="ea-e" name="email" autocomplete="email" dir="ltr" required>'+
+'<label class="ck"><input type="checkbox" name="consent" value="yes"><span>أوافق على أن تصلني أخبار Life Easy ودوراتها القادمة على بريدي.</span></label>'+
+'<p class="hp" aria-hidden="true"><label>لا تملأ هذا الحقل<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'+
+'<div class="row"><button type="submit" class="btn">سجّلني</button></div>'+
+'<p class="fb" data-early-fb aria-live="polite"></p>'+
+'<p class="src">نستخدم بريدك لأخبار الدورة فقط، ولا نبيعه ولا نشاركه.</p></form>';}
+var d=saved();if(d)done(d);else form();
+el.addEventListener('submit',function(e){var f=e.target;if(!f.matches('[data-early-form]'))return;e.preventDefault();
+var fb=f.querySelector('[data-early-fb]'),btn=f.querySelector('button[type=submit]'),name=f.name.value.trim(),email=f.email.value.trim();fb.className='fb';
+if(!name){fb.textContent='اكتب اسمك من فضلك.';fb.className='fb no';f.name.focus();return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fb.textContent='اكتب بريداً إلكترونياً صحيحاً.';fb.className='fb no';f.email.focus();return;}
+btn.disabled=true;fb.textContent='جارٍ الإرسال…';
+var src='';try{src=localStorage.getItem('le-src')||''}catch(x){}
+var body=new URLSearchParams({'form-name':'bethra-signup',name:name,email:email,consent:f.consent.checked?'yes':'no',module:'0',src:src||'direct','bot-field':f['bot-field'].value});
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(function(r){if(!r.ok)throw new Error(r.status);
+var dd={name:name,email:email};try{localStorage.setItem(K,JSON.stringify(dd))}catch(x){}done(dd);
+}).catch(function(){btn.disabled=false;fb.textContent='تعذّر الإرسال الآن. تأكد من الاتصال وحاول مرة أخرى.';fb.className='fb no';});});
+})();</script>
+<!--le-src-iab-->
+<script>(function(){
+try{var q=new URLSearchParams(location.search).get('src');if(q&&/^[a-z0-9_-]{1,20}$/i.test(q)&&!localStorage.getItem('le-src'))localStorage.setItem('le-src',q.toLowerCase());}catch(e){}
+var ua=navigator.userAgent||'';
+if(/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua)){
+var d=document.createElement('div');d.setAttribute('role','note');
+d.style.cssText='background:#E8DCC4;color:#0F3E4A;font:600 15px/1.6 "Readex Pro",system-ui,sans-serif;padding:10px 16px;text-align:center';
+d.textContent='افتح الدورة في متصفحك ليُحفظ عملك: اضغط ⋯ أعلى الشاشة ثم «افتح في المتصفح». ما تكتبه هنا داخل التطبيق قد يضيع.';
+document.body.insertBefore(d,document.body.firstChild);}
+})();</script>
 </body>
 </html>
