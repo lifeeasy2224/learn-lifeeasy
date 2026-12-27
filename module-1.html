@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أساسيات ريادة الأعمال · الوحدة 1</title>
 <meta name="claude:search" content="An Arabic self-paced interactive course module on entrepreneurship basics: from idea to problem. The learner sorts roles on a 2x2 grid, writes what resources they already have, turns an idea into a customer problem statement, ranks risky assumptions and takes a short quiz, with progress saved on the device. Deep teal and ivory design with a course map, like an interactive e-learning lesson or online workbook.">
@@ -144,7 +145,7 @@ html{scroll-behavior:smooth}
 <header><div class="wrap">
 <div class="brand"><a href="index.html"><img src="le-mark.png" alt="Life Easy · الصفحة الرئيسية للدورة"></a><span>Life Easy · دورة مجانية ذاتية التعلّم</span></div>
 <h1>أساسيات ريادة الأعمال</h1>
-<p class="sub">الوحدة 1 من 5: من الفكرة إلى المشكلة · نحو 35 دقيقة</p>
+<p class="sub">الوحدة 1 من 5: من الفكرة إلى المشكلة · نحو 50 دقيقة</p>
 <ol class="map" aria-label="وحدات الدورة"><li class="on"><a href="module-1.html"><b>1</b>من الفكرة إلى المشكلة</a></li><li class=""><a href="module-2.html"><b>2</b>تحدّث إلى عملائك</a></li><li class=""><a href="module-3.html"><b>3</b>القيمة وأول تجربة</a></li><li class=""><a href="module-4.html"><b>4</b>نموذج العمل والأرقام</a></li><li class=""><a href="module-5.html"><b>5</b>خطة 90 يوماً والعرض</a></li></ol>
 <div class="bar" role="progressbar" aria-label="تقدّمك في الوحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
 <div class="prog"><span id="progtxt">لم تبدأ بعد</span><span>يُحفظ تقدّمك على هذا الجهاز</span></div>
@@ -155,7 +156,7 @@ html{scroll-behavior:smooth}
 <nav class="toc" id="toc" aria-label="خطوات الوحدة"></nav>
 
 <section class="step" id="s1" data-t="من هو رائد الأعمال؟">
-<div class="kick">الخطوة 1 · 4 دقائق</div>
+<div class="kick">الخطوة 1 · 5 دقائق</div>
 <h2>من هو رائد الأعمال؟</h2>
 <p>الفرق بين رائد الأعمال وغيره ليس في الشهادة ولا في رأس المال، بل في أمرين معاً: <b>الابتكار</b>، و<b>القدرة على تحويله إلى عمل</b> يخدم الناس ويستمر.</p>
 <div class="task"><b>تمرين:</b> اختر دوراً، ثم اضغط المربع الذي يناسبه.</div>
@@ -171,6 +172,8 @@ html{scroll-behavior:smooth}
 </div>
 <div class="row"><button class="btn" id="qcheck">تحقّق</button><button class="btn ghost" id="qreset">أعد المحاولة</button></div>
 <p class="fb" id="qfb" aria-live="polite"></p>
+<p class="ex"><b>من أسواق حلب:</b> رونالدو مشعلاني، ابن تاجر من حلب، لم يخترع التجارة الإلكترونية. ربط ما يعرفه بعمق، ثقافة السوق العربي، بشيء جديد، فأسّس Souq.com عام 2005. وفي 2017 اشترته Amazon بنحو 580 مليون دولار. الفكرة الجيدة غالباً تركيب لما تعرفه، لا شيء من العدم.</p>
+<p class="src">المصادر: كتاب «من بذرة إلى ثمرة»، الفصل الأول؛ تقارير Amazon الرسمية لعام 2017 لدى هيئة الأوراق المالية الأمريكية.</p>
 <button class="btn donebtn" data-done="s1">أكملت هذه الخطوة</button>
 </section>
 
@@ -184,8 +187,24 @@ html{scroll-behavior:smooth}
 <button class="btn donebtn" data-done="s2">أكملت هذه الخطوة</button>
 </section>
 
+<section class="step" id="sik" data-t="إيكيغاي">
+<div class="kick">الخطوة 3 · 4 دقائق</div>
+<h2>أين تلتقي الدوائر الأربع؟</h2>
+<p>مخطط «إيكيغاي» الشائع يضع أربع دوائر: ما تحبه، وما تجيده، وما يحتاجه الناس، وما يدفعون مقابله. حيث تلتقي الأربع، تجد فكرة تصبر عليها ويصبر عليها السوق.</p>
+<div class="task"><b>تمرين:</b> اكتب سطراً في كل دائرة، ثم ابحث عمّا يتكرر بينها.</div>
+<div class="cols">
+<div><label class="f" for="ik_love">ما أحبه<small>ما أفعله دون أن أشعر بالوقت</small></label><textarea id="ik_love" data-save></textarea></div>
+<div><label class="f" for="ik_good">ما أجيده<small>ما يطلبه الناس مني</small></label><textarea id="ik_good" data-save></textarea></div>
+<div><label class="f" for="ik_need">ما يحتاجه الناس<small>مشكلة رأيتها حولك</small></label><textarea id="ik_need" data-save></textarea></div>
+<div><label class="f" for="ik_paid">ما يدفعون مقابله<small>شيء ينفقون عليه اليوم</small></label><textarea id="ik_paid" data-save></textarea></div>
+</div>
+<label class="f" for="ik_mid">ما الذي يجمع الأربع؟<small>جملة واحدة، حتى لو لم تكتمل بعد</small></label><input type="text" id="ik_mid" data-save>
+<p class="src">عن الأصل: هذا المخطط رسمه Andrés Zuzunaga عام 2011 باسم «مخطط الغاية»، ووضع Marc Winn كلمة «إيكيغاي» في وسطه عام 2014. أما الكلمة في اليابان فمعناها أوسع: سبب للعيش يومياً، صغيراً كان أو كبيراً.</p>
+<button class="btn donebtn" data-done="sik">أكملت هذه الخطوة</button>
+</section>
+
 <section class="step" id="s3" data-t="كيف يفكر الخبراء">
-<div class="kick">الخطوة 3 · 5 دقائق</div>
+<div class="kick">الخطوة 4 · 5 دقائق</div>
 <h2>كيف يفكر الرياديون الخبراء؟</h2>
 <p>درست الباحثة سارس سارسفاثي طريقة تفكير رياديين أسسوا شركات ناجحة، فوجدت أنهم لا يبدأون بخطة كبيرة، بل بما في أيديهم. هذه خمسة مبادئ منها:</p>
 <ul class="pr" id="principles"></ul>
@@ -194,7 +213,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="step" id="s4" data-t="ما في يدك">
-<div class="kick">الخطوة 4 · 5 دقائق</div>
+<div class="kick">الخطوة 5 · 5 دقائق</div>
 <h2>ما في يدك</h2>
 <p>ابدأ مما تملكه الآن، لا مما ينقصك. اكتب بسرعة، لا يلزم أن يكون كاملاً.</p>
 <div class="cols">
@@ -208,7 +227,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="step" id="s5" data-t="ماذا تقول البيانات">
-<div class="kick">الخطوة 5 · 3 دقائق</div>
+<div class="kick">الخطوة 6 · 3 دقائق</div>
 <h2>لماذا تُغلق الشركات الناشئة؟</h2>
 <div class="task"><b>خمّن أولاً:</b> ما السبب الأعمق الأكثر شيوعاً؟</div>
 <div class="chips" id="guess"></div>
@@ -223,11 +242,43 @@ html{scroll-behavior:smooth}
 <button class="btn donebtn" data-done="s5">أكملت هذه الخطوة</button>
 </section>
 
+<section class="step" id="sbr" data-t="ولّد ثم احكم">
+<div class="kick">الخطوة 7 · 6 دقائق</div>
+<h2>ولّد كثيراً، ثم احكم</h2>
+<p>أكبر خطأ في توليد الأفكار أن تفكر وتحكم في اللحظة نفسها. قواعد العصف الذهني الأربع عند Alex Osborn: <b>أجّل الحكم</b>، و<b>اطلب الكمّ</b> قبل الجودة، و<b>رحّب بالأفكار الغريبة</b>، و<b>ابنِ على الأفكار وركّبها</b>.</p>
+<div class="task"><b>تمرين:</b> اضبط 10 دقائق، واكتب كل صيغة لفكرتك أو كل فكرة جديدة تخطر لك، سطراً لكل واحدة. لا تحذف شيئاً قبل أن ينتهي الوقت.</div>
+<div class="row"><button class="btn ghost" id="brtimer" type="button">ابدأ 10 دقائق</button><span class="fb" id="brtime" aria-live="polite"></span></div>
+<label class="f" for="br_list">أفكارك<small>سطر لكل فكرة</small></label><textarea id="br_list" data-save></textarea>
+<p class="fb ok" id="brcount" aria-live="polite"></p>
+<p>بعدها اختر فكرة واحدة، وانظر إليها بـ<b>القبعات الست</b> عند Edward de Bono، قبعة بعد قبعة، حتى لا يختلط الحماس بالخوف:</p>
+<label class="f" for="br_pick">الفكرة التي اخترتها</label><input type="text" id="br_pick" data-save>
+<div class="cols">
+<div><label class="f" for="hat_w">الأبيض: الحقائق<small>ماذا أعرف فعلاً، بلا رأي؟</small></label><input type="text" id="hat_w" data-save></div>
+<div><label class="f" for="hat_r">الأحمر: المشاعر<small>ما شعوري تجاهها، بلا تبرير؟</small></label><input type="text" id="hat_r" data-save></div>
+<div><label class="f" for="hat_b">الأسود: الحذر<small>ما المخاطر المحددة؟</small></label><input type="text" id="hat_b" data-save></div>
+<div><label class="f" for="hat_y">الأصفر: الفوائد<small>لماذا قد تنجح؟</small></label><input type="text" id="hat_y" data-save></div>
+<div><label class="f" for="hat_g">الأخضر: البدائل<small>كيف أعدّلها أو أطوّرها؟</small></label><input type="text" id="hat_g" data-save></div>
+<div><label class="f" for="hat_u">الأزرق: القرار<small>ما قراري وخطوتي التالية؟</small></label><input type="text" id="hat_u" data-save></div>
+</div>
+<p class="src">المصادر: Alex F. Osborn، Applied Imagination، 1953؛ Edward de Bono، Six Thinking Hats، 1985. في موارد بذرة: دليلا «العصف الذهني» و«القبّعات الستّ للتفكير».</p>
+<button class="btn donebtn" data-done="sbr">أكملت هذه الخطوة</button>
+</section>
+
 <section class="step" id="s6" data-t="بيان المشكلة">
-<div class="kick">الخطوة 6 · 7 دقائق</div>
+<div class="kick">الخطوة 8 · 10 دقائق</div>
 <h2>اكتب فكرتك كمشكلة</h2>
 <p>الحل يبدأ بكلمة «تطبيق» أو «منصة». المشكلة تبدأ بإنسان وموقف. املأ الحقول وسترى بيانك يتكوّن تحتها.</p>
 <p class="ex">مثال توضيحي: بدل «تطبيق لطلب أكل البيت» نكتب: «أمهات عاملات في عمّان لا يجدن وقتاً لطبخ وجبة صحية لأطفالهن في أيام الدوام. يلجأن اليوم إلى الوجبات السريعة، فيدفعن أكثر ويأكل الأطفال طعاماً لا يرضين عنه.»</p>
+<p>قبل أن تكتب، احفر تحت المشكلة. أول جواب يخطر لك غالباً عرَض، لا جذر. اسأل «لماذا؟» مرة بعد مرة، وغالباً تصل إلى الجذر عند السؤال الثالث أو الرابع.</p>
+<div class="cols">
+<div><label class="f" for="why0">المشكلة كما أراها الآن</label><input type="text" id="why0" data-save></div>
+<div><label class="f" for="why1">لماذا؟</label><input type="text" id="why1" data-save></div>
+<div><label class="f" for="why2">لماذا؟</label><input type="text" id="why2" data-save></div>
+<div><label class="f" for="why3">لماذا؟</label><input type="text" id="why3" data-save></div>
+<div><label class="f" for="why4">لماذا؟</label><input type="text" id="why4" data-save></div>
+<div><label class="f" for="why5">لماذا؟</label><input type="text" id="why5" data-save></div>
+</div>
+<p class="src">الطريقة: «الأسئلة الخمسة لماذا» من Sakichi Toyoda، مؤسس Toyota Industries. اكتب الجذر الذي وصلت إليه في الحقول التالية.</p>
 <label class="f" for="p_who">من عملاؤك بالضبط؟<small>ليس «كل الناس»: من هم، وأين؟</small></label><input type="text" id="p_who" data-save>
 <label class="f" for="p_pain">ما المشكلة التي يواجهونها؟</label><input type="text" id="p_pain" data-save>
 <label class="f" for="p_when">متى تحدث؟<small>الموقف أو اللحظة</small></label><input type="text" id="p_when" data-save>
@@ -239,7 +290,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="step" id="s7" data-t="أخطر افتراضاتك">
-<div class="kick">الخطوة 7 · 6 دقائق</div>
+<div class="kick">الخطوة 9 · 6 دقائق</div>
 <h2>أخطر 3 افتراضات</h2>
 <p>كل فكرة تقوم على افتراضات لم تُختبر بعد. انظر إليها من ثلاث زوايا: <b>مرغوب</b> (هل يريده العميل ويدفع له؟)، <b>ممكن</b> (هل نستطيع تقديمه؟)، <b>مستدام</b> (هل يغطي تكلفته ويربح؟).</p>
 <div class="task"><b>تمرين:</b> اكتب 3 افتراضات، وقيّم أهمية كل منها والدليل الذي تملكه عليه. سنرتّبها لك.</div>
@@ -250,7 +301,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="step" id="s8" data-t="اختبار سريع">
-<div class="kick">الخطوة 8 · 3 دقائق</div>
+<div class="kick">الخطوة 10 · 3 دقائق</div>
 <h2>اختبر فهمك</h2>
 <div id="quiz"></div>
 <p class="fb" id="score" aria-live="polite"></p>
@@ -258,7 +309,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="step" id="s9" data-t="طبّق على بذرة">
-<div class="kick">الخطوة 9 · 5 دقائق</div>
+<div class="kick">الخطوة 11 · 5 دقائق</div>
 <h2>طبّق على بذرة</h2>
 <p>بذرة منصة من Life Easy تساعدك على التحقق من فكرتك خطوة بخطوة، ولا تحتاج خطة عمل لتبدأ.</p>
 <div class="bsu" data-bsu></div>
@@ -266,6 +317,7 @@ html{scroll-behavior:smooth}
 <li>أنشئ حسابك على بذرة واشترك بالكود المجاني كما يظهر في المربع أعلاه.</li>
 <li>اختر «ازرع فكرتك» والصق بيان المشكلة الذي كتبته هنا، أو اختر فكرة من مكتبة الأفكار.</li>
 <li>اقرأ درجتك الأولى، ولاحظ ما يرفعها وما يخفضها.</li>
+<li>من «موارد بذرة» حمّل ورقة عمل ١ «بيان الفكرة»، ودليلي «العصف الذهني» و«القبّعات الستّ للتفكير».</li>
 </ol>
 <label class="f" for="sum">ملخص عملك في هذه الوحدة</label>
 <div class="summary" id="sum" tabindex="0"></div>
@@ -403,6 +455,9 @@ function sumText(){
   if(st.motives.length)L.push('دوافعي: '+st.motives.map(i=>motives[i][1]).join('، '));
   if(v('h_who')||v('h_know')||v('h_whom'))L.push('ما في يدي:\n- من أنا: '+v('h_who')+'\n- ماذا أعرف: '+v('h_know')+'\n- من أعرف: '+v('h_whom'));
   if(v('h_loss'))L.push('خسارتي المقبولة: '+v('h_loss'));
+  {const ik=[['ما أحبه','ik_love'],['ما أجيده','ik_good'],['ما يحتاجه الناس','ik_need'],['ما يدفعون مقابله','ik_paid'],['ما يجمعها','ik_mid']].filter(x=>v(x[1]));if(ik.length)L.push('إيكيغاي:\n'+ik.map(x=>'- '+x[0]+': '+v(x[1])).join('\n'))}
+  if(v('br_pick'))L.push('الفكرة التي اخترتها بعد العصف الذهني: '+v('br_pick')+(v('hat_u')?'\n- قراري بعد القبعات الست: '+v('hat_u'):''));
+  {const w=['why1','why2','why3','why4','why5'].map(v).filter(Boolean);if(w.length)L.push('جذر المشكلة بعد «لماذا؟»: '+w[w.length-1])}
   if(psText())L.push('بيان المشكلة: '+psText());
   const r=ranked();if(r.length)L.push('افتراضاتي مرتّبة:\n'+r.map((a,j)=>`${j+1}. ${a.t} (${types[a.ty??0]}، أهمية ${imp[a.im??0]}، ${ev[a.ev??0]})`).join('\n'));
   return L.join('\n\n');
@@ -416,6 +471,13 @@ $('copy').addEventListener('click',()=>{
 });
 
 
+
+// added: brainstorm timer + idea count
+{const tb=$('brtimer'),tt=$('brtime');let iv=null;
+ tb.addEventListener('click',()=>{if(iv){clearInterval(iv);iv=null;tb.textContent='ابدأ 10 دقائق';tt.textContent='';return}
+  let s=600;tb.textContent='أوقف المؤقت';const tick=()=>{tt.className='fb';tt.textContent=s>0?`بقي ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'انتهى الوقت. الآن فقط، انظر بصدق فيما كتبت.';if(s<=0){clearInterval(iv);iv=null;tb.textContent='ابدأ 10 دقائق'}s--};tick();iv=setInterval(tick,1000)});
+ const cnt=()=>{const n=(st.f.br_list||'').split('\n').filter(x=>x.trim()).length;$('brcount').textContent=n?`كتبت ${n} ${n===1?'فكرة':n===2?'فكرتين':n<=10?'أفكار':'فكرة'}.`:''};
+ $('br_list').addEventListener('input',cnt);cnt();}
 drawQuad();drawMot();drawGuess();drawPS();drawRank();drawQuiz();sumUp();prog();
 }
 </script>
