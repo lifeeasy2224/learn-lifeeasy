@@ -338,9 +338,24 @@ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 try{var q=new URLSearchParams(location.search).get('src');if(q&&/^[a-z0-9_-]{1,20}$/i.test(q)&&!localStorage.getItem('le-src'))localStorage.setItem('le-src',q.toLowerCase());}catch(e){}
 var ua=navigator.userAgent||'';
 if(/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua)){
-var d=document.createElement('div');d.setAttribute('role','note');
+var and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua),fb=/FBAN|FBAV|FB_IAB/i.test(ua);
+var hint=(ios&&fb)?'اضغط ••• أسفل الشاشة بجانب ✕، ثم «فتح في متصفح خارجي». أو انسخ الرابط والصقه في Safari.':'من قائمة ••• في التطبيق (أعلى الشاشة أو أسفلها) اختر «فتح في متصفح خارجي»، أو انسخ الرابط والصقه في Safari أو Chrome.';
+var d=document.createElement('div');d.setAttribute('role','note');d.dir='rtl';
 d.style.cssText='background:#E8DCC4;color:#0F3E4A;font:600 15px/1.6 "Readex Pro",system-ui,sans-serif;padding:10px 16px;text-align:center';
-d.textContent='افتح الدورة في متصفحك ليُحفظ عملك: اضغط ⋯ أعلى الشاشة ثم «افتح في المتصفح». ما تكتبه هنا داخل التطبيق قد يضيع.';
+var p=document.createElement('p');p.style.margin='0';p.textContent='افتح الدورة في متصفحك ليُحفظ عملك، فما تكتبه داخل التطبيق قد يضيع.';d.appendChild(p);
+var h=document.createElement('p');h.style.cssText='margin:4px 0 0;font-weight:400;font-size:14px';h.textContent=hint;d.appendChild(h);
+var row=document.createElement('div');row.style.cssText='margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap';d.appendChild(row);
+var bs='font:600 14px/1 "Readex Pro",system-ui,sans-serif;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block';
+var fbk=document.createElement('p');fbk.setAttribute('aria-live','polite');fbk.style.cssText='margin:6px 0 0;font-size:14px;font-weight:400;word-break:break-all';
+var url=location.href;
+var cp=document.createElement('button');cp.type='button';cp.textContent='انسخ الرابط';cp.style.cssText=bs+';background:#0F3E4A;color:#E8DCC4';row.appendChild(cp);
+function ok(){fbk.textContent='نُسخ الرابط. افتح Safari أو Chrome والصقه في شريط العنوان.';}
+function manual(){fbk.textContent='انسخ هذا الرابط يدوياً: '+url;}
+function old(){try{var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,url.length);var r=document.execCommand('copy');document.body.removeChild(t);r?ok():manual();}catch(e){manual();}}
+cp.addEventListener('click',function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(ok,old);}else old();});
+if(and){var a=document.createElement('a');a.textContent='افتح في Chrome';a.style.cssText=bs+';background:#fff;color:#0F3E4A;border:1px solid #0F3E4A';
+a.href='intent://'+location.host+location.pathname+location.search+location.hash+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';row.appendChild(a);}
+d.appendChild(fbk);
 document.body.insertBefore(d,document.body.firstChild);}
 })();</script>
 </body>
