@@ -202,7 +202,7 @@ if(next&&next.n!=='1'||next&&next.started){c.href='module-'+next.n+'.html';c.tex
 if(!next){c.href='module-5.html';c.textContent='أكملت الدورة، راجع وحداتك'}
 }
 </script>
-<form name="bethra-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="consent"><input name="module"><input name="src"><input name="bot-field"></form>
+<form name="bethra-signup" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="consent"><input name="module"><input name="src"><input name="ref"><input name="bot-field"></form>
 <script>(function(){
 var K='le-bethra-signup',el=document.querySelector('[data-early]');if(!el)return;
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -227,13 +227,15 @@ if(!name){fb.textContent='اكتب اسمك من فضلك.';fb.className='fb no'
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fb.textContent='اكتب بريداً إلكترونياً صحيحاً.';fb.className='fb no';f.email.focus();return;}
 btn.disabled=true;fb.textContent='جارٍ الإرسال…';
 var src='';try{src=localStorage.getItem('le-src')||''}catch(x){}
-var body=new URLSearchParams({'form-name':'bethra-signup',name:name,email:email,consent:f.consent.checked?'yes':'no',module:'0',src:src||'direct','bot-field':f['bot-field'].value});
+var body=new URLSearchParams({'form-name':'bethra-signup',name:name,email:email,consent:f.consent.checked?'yes':'no',module:'0',src:src||'direct',ref:(function(){try{var r=localStorage.getItem('le-ref')||'';return /^[a-z0-9-]{1,30}$/.test(r)?r:''}catch(x){return ''}})(),'bot-field':f['bot-field'].value});
 fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(function(r){if(!r.ok)throw new Error(r.status);
 var dd={name:name,email:email};try{localStorage.setItem(K,JSON.stringify(dd))}catch(x){}done(dd);
 }).catch(function(){btn.disabled=false;fb.textContent='تعذّر الإرسال الآن. تأكد من الاتصال وحاول مرة أخرى.';fb.className='fb no';});});
 })();</script>
+<!--le-ref-->
 <!--le-src-iab-->
 <script>(function(){
+try{var rq=new URLSearchParams(location.search).get('ref');if(rq){rq=rq.trim().toLowerCase();if(/^[a-z0-9-]{1,30}$/.test(rq))localStorage.setItem('le-ref',rq);}}catch(e){}
 try{var q=new URLSearchParams(location.search).get('src');if(q&&/^[a-z0-9_-]{1,20}$/i.test(q)&&!localStorage.getItem('le-src'))localStorage.setItem('le-src',q.toLowerCase());}catch(e){}
 var ua=navigator.userAgent||'';
 if(/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua)){
@@ -246,7 +248,7 @@ var h=document.createElement('p');h.style.cssText='margin:4px 0 0;font-weight:40
 var row=document.createElement('div');row.style.cssText='margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap';d.appendChild(row);
 var bs='font:600 14px/1 "Readex Pro",system-ui,sans-serif;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block';
 var fbk=document.createElement('p');fbk.setAttribute('aria-live','polite');fbk.style.cssText='margin:6px 0 0;font-size:14px;font-weight:400;word-break:break-all';
-var url=location.href;
+var url=location.href;try{var sr=localStorage.getItem('le-ref');if(sr&&!/[?&]ref=/.test(location.search)){var uu=new URL(location.href);uu.searchParams.set('ref',sr);url=uu.toString();}}catch(e){}
 var cp=document.createElement('button');cp.type='button';cp.textContent='انسخ الرابط';cp.style.cssText=bs+';background:#0F3E4A;color:#E8DCC4';row.appendChild(cp);
 function ok(){fbk.textContent='نُسخ الرابط. افتح Safari أو Chrome والصقه في شريط العنوان.';}
 function manual(){fbk.textContent='انسخ هذا الرابط يدوياً: '+url;}
