@@ -48,8 +48,8 @@ function syncAll(acct,reloadIfChanged){
 
 /* ---- autosave on module pages ---- */
 var MOD=(location.pathname.match(/module-(\d)/)||[])[1];MOD=MOD?+MOD:0;
-var last='';
-function saveNow(keep){var acct=get('le-acct',null);if(!acct||!MOD)return;var L=localMod(MOD);var s=JSON.stringify(L);if(s===last)return;last=s;
+var last='',synced=false;
+function saveNow(keep){var acct=get('le-acct',null);if(!acct||!MOD||!synced)return;var L=localMod(MOD);if(empty(L.answers)&&empty(L.gate))return;var s=JSON.stringify(L);if(s===last)return;last=s;
   api({action:'save',token:acct.token,module:MOD,answers:L.answers,gate:L.gate},keep).then(function(j){if(j._s===401){LS.removeItem('le-acct');status()}else if(!j.ok)last=''})}
 var t=null;function soon(){clearTimeout(t);t=setTimeout(saveNow,1500)}
 document.addEventListener('input',soon);document.addEventListener('change',soon);document.addEventListener('click',soon);
@@ -109,5 +109,5 @@ window.LE_ACCOUNT={start:start};
 /* ---- on load ---- */
 var acct=get('le-acct',null);
 function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f)}
-ready(function(){status();if(acct)syncAll(acct,true)});
+ready(function(){status();if(acct)syncAll(acct,true).then(function(){synced=true},function(){synced=true});else synced=true});
 })();
